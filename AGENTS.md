@@ -16,6 +16,15 @@ scenes.js ──► capture (playwright) ──► out/raw/scene-XX.webm + times
   freeze-held to fit — the video never desyncs.
 - Card scenes render `card.html` (title card) for `duration` seconds.
 
+## Isolation — safe to run unattended
+
+- **Zero screen impact**: everything runs headless, including extensions
+  (pipeline auto-uses full chromium's `--headless=new` when `--extension` is
+  passed). The user's screen is never taken over; safe to run in the
+  background or on CI.
+- **No ambient audio**: capture records page frames only — no mic, no system
+  audio. All sound in the output comes from generated TTS.
+
 ## Scene schema — the contract
 
 ```ts
