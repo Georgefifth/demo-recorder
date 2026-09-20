@@ -1,0 +1,27 @@
+// PhishLens demo — the scene file behind the submitted hackathon video.
+module.exports = [
+  { name: "title",
+    card: { title: "PhishLens", kicker: "TLN Cybersecurity Challenge 2026",
+            sub: "Private, explainable phishing detection — in your browser",
+            foot: "MIT · github.com/Georgefifth/phishlens" },
+    duration: 3,
+    vo: "PhishLens spots phishing links before you click — no cloud, no tracking." },
+  { name: "analyzer", url: "https://georgefifth.github.io/phishlens/",
+    actions: [
+      { type: "waitFor", sel: "#u" },
+      { type: "fill", sel: "#u", text: "http://paypa1-secure-login.tk/verify/account/update", typewrite: true },
+      { type: "click", sel: "#go" },
+      { type: "wait", ms: 2000 },
+      { type: "scrollIntoView", sel: "#out" },
+      { type: "wait", ms: 1500 },
+    ],
+    vo: "Paste a suspicious link and it explains exactly why — lookalike characters, free TLDs, credential bait." },
+  { name: "bait", url: "https://georgefifth.github.io/phishlens/web/demo/paypal-verify.html",
+    actions: [ { type: "wait", ms: 3000 } ],
+    vo: "Inside a real browser, the extension warns you before you type a password." },
+  { name: "endcard",
+    card: { title: "PhishLens", kicker: "local · explainable · free",
+            foot: "github.com/Georgefifth/phishlens — MIT" },
+    duration: 3,
+    vo: "Open source, MIT licensed. The link is below." },
+];

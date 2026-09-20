@@ -1,0 +1,16 @@
+{
+  "name": "demo-recorder",
+  "version": "0.1.0",
+  "description": "Scene spec → narrated captioned demo video (playwright + edge-tts + ffmpeg)",
+  "main": "record-demo.js",
+  "scripts": {
+    "record": "node record-demo.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "playwright": "^1.63.0"
+  }
+}
