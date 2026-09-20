@@ -35,7 +35,8 @@ type Scene = {
     title?: string; sub?: string; foot?: string; kicker?: string;
     image?: string;                                // local PNG/JPG path (full-bleed card)
     figma?: { file: string; node: string; scale?: 1|2|3|4 };  // optional plugin
-    // style overrides for the HTML template — pick per project, don't default:
+    // style overrides — pick per project, don't default:
+    preset?: "dark-premium"|"terminal"|"editorial"|"swiss"|"playful"|"neo-brutal"|"luxury";
     accent?: string; bg1?: string; bg2?: string; theme?: "light";
   };
   duration?: number;               // card scenes only — seconds on screen (default 3)
@@ -126,22 +127,16 @@ module.exports = [
 ];
 ```
 
-## Visual direction — choose deliberately
+## Visual direction — choose deliberately (see DESIGN.md)
 
 Do NOT default every video to dark-teal "premium SaaS." Pick a visual
-language that fits the project before authoring cards or slides. Rough
-archetypes to mix from:
+language that fits the project BEFORE authoring. Presets live in
+`themes.js` — set `card.preset` or override with `accent`/`bg1`/`bg2`/`theme`.
+DESIGN.md has the full archetype table + color psychology + selection rules.
 
-| Archetype | Feels like | Palette cue | Type cue |
-|---|---|---|---|
-| Terminal/brutalist | hacker tools, security | mono green on black, hard edges | mono font, no rounding |
-| Editorial serif | research, reports | off-white paper, ink black, one red | serif headlines + sans body |
-| Playful | edu, kids, games | warm paper + saturated primaries | rounded sans, big friendly numerals |
-| Swiss minimal | enterprise, fintech | white, single accent, strict grid | one sans, tight tracking |
-| Dark premium | dev tools, AI | deep navy + one neon accent | giant bold sans, glow accents |
-
-Apply via `card.accent`/`bg1`/`bg2`/`theme` on the HTML template, or design
-fully custom cards in Figma (`card.figma`) / as images (`card.image`).
+Decision protocol: brief implies a register → pick, state it, move on.
+Ambiguous or brand-visible → ASK the user with 2–3 preset options first.
+One preset for the whole video — never blend.
 
 ## Optional plugin: Figma cards
 
