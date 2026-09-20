@@ -55,11 +55,14 @@ node record-demo.js scenes.js                # full run → out/demo.mp4
 node record-demo.js scenes.js --extension=path/to/ext --headed --voice=en-US-AndrewNeural
 ```
 
-`--extension` loads an **unpacked** MV3 extension dir into Chromium —
-extensions need headed mode: `--headed` (requires DISPLAY or `xvfb-run`).
+`--extension` loads an **unpacked** MV3 extension dir into Chromium.
+The pipeline auto-switches to the full chromium build (`--headless=new`),
+so extensions work **fully headless — no display needed, zero screen impact**.
+`--headed` is for live debugging only.
+
 `--no-cursor` disables the synthetic cursor (on by default: a DOM-injected
 arrow flies to each target before click/fill, with a click ripple — needed
-because headless capture has no OS cursor).
+because capture has no OS cursor).
 
 ## Hard rules — the ways models break this
 
