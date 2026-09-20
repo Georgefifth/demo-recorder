@@ -22,7 +22,11 @@ scenes.js ──► capture (playwright) ──► out/raw/scene-XX.webm + times
 type Scene = {
   name: string;                    // required, for logs
   url?: string;                    // page to open (exactly one of url|card)
-  card?: { title: string; sub?: string; foot?: string; kicker?: string };
+  card?: {
+    title?: string; sub?: string; foot?: string; kicker?: string;
+    image?: string;                                // local PNG/JPG path (full-bleed card)
+    figma?: { file: string; node: string; scale?: 1|2|3|4 };  // optional plugin
+  };
   duration?: number;               // card scenes only — seconds on screen (default 3)
   actions?: Action[];              // url scenes only
   vo?: string;                     // voiceover + caption text for this scene
@@ -107,6 +111,22 @@ module.exports = [
     vo: "Open source, MIT licensed. The link is below." },
 ];
 ```
+
+## Optional plugin: Figma cards
+
+Core pipeline has zero external deps. If a card should be a designed frame
+from Figma instead of the HTML template:
+
+```js
+{ name: "title", duration: 3,
+  card: { figma: { file: "5uARhJgnKzq2BnITnskraX", node: "1:2" } },
+  vo: "..." }
+```
+
+- Requires `FIGMA_TOKEN` env (personal access token: figma.com → Settings → Security).
+- Frame exports are cached in `out/cards/` — re-runs don't re-download.
+- `node` is the frame's node ID (right-click frame → Copy link → `node-id=1%3A2` → `1:2`).
+- `card.image` takes a local path directly — skip Figma entirely if the PNG already exists.
 
 ## Iteration loop
 
