@@ -3,6 +3,21 @@
 Distilled from slide-design research (pitch-deck guides, color-psychology
 references, and open-source style selectors). Read BEFORE authoring scenes.
 
+## Look → extract → mimic (vision workflow)
+
+If you can view images, use it — don't design blind:
+
+1. `references/presets/*.png` — swatches of every preset (`node tools/swatches.js`
+   to regenerate). READ them before choosing; don't pick by name alone.
+2. User-supplied reference (screenshot, brand slide, mood image) → `read` it,
+   extract its design tokens: bg tone, accent hue, type feel, spacing density,
+   radius, decoration motifs → map to closest preset + overrides, or write a
+   custom card HTML that mimics it.
+3. Render one swatch of your result and compare against the reference
+   side-by-side before committing to a full scene file.
+
+External inspiration sources are listed in `references/REFERENCES.md`.
+
 ## The decision protocol — ask or pick?
 
 1. **Brief implies a clear register** → pick the preset, state it in one line

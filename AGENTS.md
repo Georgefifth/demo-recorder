@@ -137,6 +137,8 @@ DESIGN.md has the full archetype table + color psychology + selection rules.
 Decision protocol: brief implies a register → pick, state it, move on.
 Ambiguous or brand-visible → ASK the user with 2–3 preset options first.
 One preset for the whole video — never blend.
+If you can view images: `read` `references/presets/*.png` swatches (or any
+reference image the user provides) before choosing — see DESIGN.md.
 
 ## Optional plugin: Figma cards
 
