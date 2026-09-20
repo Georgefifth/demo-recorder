@@ -22,6 +22,7 @@ function parseArgs(argv) {
     if (a === "--check") args.check = true;
     else if (a === "--dry") args.dry = true;
     else if (a === "--headed") args.headed = true;
+    else if (a === "--no-cursor") args.cursor = false;
     else if (a.startsWith("--")) { const [k, v] = a.slice(2).split("="); args[k] = v; }
     else args.scenesFile = a;
   }
@@ -51,7 +52,7 @@ async function main() {
   const manifest = await capture(spec, {
     outDir, width: w, height: h,
     extension: args.extension ? path.resolve(args.extension) : null,
-    headless: !args.headed, log,
+    cursor: args.cursor, headless: !args.headed, log,
   });
   fs.writeFileSync(path.join(outDir, "scenes.used.json"), JSON.stringify(spec, null, 2));
 
