@@ -194,7 +194,10 @@ from Figma instead of the HTML template:
   vo: "..." }
 ```
 
-- Requires `FIGMA_TOKEN` env (personal access token: figma.com → Settings → Security).
+- Requires `FIGMA_TOKEN` env — Figma → Settings → Security → Personal access
+  tokens → generate with scope **File content: Read**. Persist via
+  `export FIGMA_TOKEN=figd_...` in your shell rc, or prefix the command.
+  Works fully headless (REST API — no Figma desktop needed).
 - Frame exports are cached in `out/cards/` — re-runs don't re-download.
 - `node` is the frame's node ID (right-click frame → Copy link → `node-id=1%3A2` → `1:2`).
 - `card.image` takes a local path directly — skip Figma entirely if the PNG already exists.
@@ -239,6 +242,23 @@ beats "Users can pin locations." Every on-screen action gets a reason.
 - No real UI yet? Generate mockups in Google Stitch, polish in Figma,
   pull frames into scenes — fake-UI walkthroughs are legitimate for
   concept demos.
+
+### Stitch → Figma → pipeline (manual upstream, automated downstream)
+
+Stitch (stitch.withgoogle.com) has no API and needs a Google login — it is a
+*manual* design step. The pipeline only consumes its output:
+
+1. Stitch: prompt the screen/page → refine → **Copy to Figma** (built-in) or
+   export PNG.
+2. Figma: paste into your deck file, fix typography/spacing/palette to match
+   the video's visual direction.
+3. Export the frame (Figma → Export PNG, or keep in Figma and use
+   `card.figma` node IDs).
+4. `card.image: "assets/screen.png"` or `card.figma` → scene.
+
+Same recipe for non-Stitch sources: hand-drawn diagram (Excalidraw), web
+image (`card.image` takes https URLs directly), or authored HTML
+(`slides.html` → `tools/frames.js`).
 
 ## Iteration loop
 
