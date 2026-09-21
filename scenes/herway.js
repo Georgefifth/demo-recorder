@@ -97,9 +97,9 @@ module.exports = [
     vo: "And when you just need a way out — one tap, and Mom calls." },
 
   // ── roadmap + scale: the plan, not just the product ──
-  { name: "roadmap", session: "app", duration: 6.5,
+  { name: "roadmap", session: "app", duration: 6.5, pause: 0.6,
     card: { image: "/home/yap/Hack/Acodemic/assets/s3.png" },
-    vo: "Today the safety model runs on seeded demo data so it never breaks. Next it fuses OpenStreetMap with city open data and moderated crowd reports — then guardian networks, campus and transit partnerships. Built for students, night-shift workers, and every woman planning the walk home." },
+    vo: "Today it's a seeded demo model that never breaks. Next, real OpenStreetMap and city data — then guardian networks and campus partnerships." },
 
   { name: "cta", session: "app", duration: 4.5,
     card: { preset: "dark-premium", accent: "#a78bfa",

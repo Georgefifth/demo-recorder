@@ -43,11 +43,13 @@ type Scene = {
                                    // scenes with the same name — state persists
                                    // (logins, clicked-open panels, scroll pos).
                                    // A card scene inside a session renders as an
-                                   // overlay ON that page — no reload, no nav.
+                                   // overlay ON that page — fades in/out, no reload.
   duration?: number;               // card scenes only — seconds on screen (default 3)
   actions?: Action[];              // url scenes only
   vo?: string;                     // voiceover + caption text for this scene
   caption?: string;                // caption override (vo still speaks)
+  voice?: string;                  // per-scene TTS voice override (edge-tts name)
+  pause?: number;                  // extra silent beat after the scene (seconds)
 };
 
 type Action =
@@ -66,10 +68,13 @@ type Action =
 ## Commands
 
 ```bash
-node record-demo.js scenes.js --check        # validate only — run this first, always
+node record-demo.js scenes.js --check        # validate + VO-budget warnings
 node record-demo.js scenes.js --dry          # capture only, inspect out/timestamps.json
 node record-demo.js scenes.js                # full run → out/demo.mp4
+node record-demo.js scenes.js --out=~/x/demo.mp4   # ~ expands; *.mp4 = filename
 node record-demo.js scenes.js --extension=path/to/ext --headed --voice=en-US-AndrewNeural
+node tools/frames.js slides.html             # HTML slide deck → PNGs for card.image
+node test/smoke.js                           # regression: sessions, overlays, captions
 ```
 
 `--extension` loads an **unpacked** MV3 extension dir into Chromium.
@@ -97,7 +102,9 @@ good demo videos — it happens automatically, no action syntax needed.
    Total hackathon demos: 30–90s short-form is fine; up to ~4min if the video
    also carries plan/architecture sections (see Script & structure below).
 4. **Captions are derived from `vo`** — write VO as clean, captionable prose.
-   Put punctuation in; it becomes subtitle phrasing.
+   Put punctuation in; it becomes subtitle phrasing. Long captions are
+   auto-chunked into ≤2-line cues (sentence-first, then word boundaries) —
+   a 3-line caption means the VO itself is too long; split the scene.
 5. **`typewrite: true`** on `fill` for visible typing (nicer on camera) — but
    it slows the scene; use it only where typing is the point.
 6. **No surprise navigations** — stay on the URLs you were given or the user's
