@@ -198,6 +198,13 @@ from Figma instead of the HTML template:
   tokens → generate with scope **File content: Read**. Persist via
   `export FIGMA_TOKEN=figd_...` in your shell rc, or prefix the command.
   Works fully headless (REST API — no Figma desktop needed).
+- **Authoring slides in Figma via `use_figma` (MCP)**: the remote server
+  (mcp.figma.com) needs `fileKey` as a **required** arg and an open editing
+  session of that file — on Linux that's `figma-linux` (snap) or a browser
+  tab logged into Figma with the file open. There is no official Linux
+  desktop app. A "Failed to connect to MCP server" error from `use_figma`
+  usually means the fileKey was missing or no client session has the file
+  open — not a network problem.
 - Frame exports are cached in `out/cards/` — re-runs don't re-download.
 - `node` is the frame's node ID (right-click frame → Copy link → `node-id=1%3A2` → `1:2`).
 - `card.image` takes a local path directly — skip Figma entirely if the PNG already exists.
