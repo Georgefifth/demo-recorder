@@ -140,6 +140,26 @@ One preset for the whole video — never blend.
 If you can view images: `read` `references/presets/*.png` swatches (or any
 reference image the user provides) before choosing — see DESIGN.md.
 
+## Recommended structure — deck beats × live beats
+
+The best demo videos **alternate designed slides and live action**:
+slides make the argument, live scenes prove it.
+
+```
+card (cover)  →  card (problem)  →  LIVE (product in use)
+→ card (how it works)  →  LIVE (the payoff moment)  →  card (CTA)
+```
+
+- **Presentation scenes** = `card`. Prefer **Figma-designed frames** for these:
+  the visual ceiling of a designed slide beats the HTML template. Design the
+  deck in Figma first (matching your chosen preset/archetype), then reference
+  frames via `card.figma` — or export PNGs once and use `card.image`
+  (the cover image is just another designed frame; same mechanism).
+- **Demo scenes** = `url` + `actions`. Keep these for moments that must be
+  *seen working* — typing, clicking, flipping, real output.
+- Don't make every scene a card (static slideshow reads lazy) or every scene
+  live (no narrative spine). Alternate.
+
 ## Optional plugin: Figma cards
 
 Core pipeline has zero external deps. If a card should be a designed frame
@@ -155,6 +175,8 @@ from Figma instead of the HTML template:
 - Frame exports are cached in `out/cards/` — re-runs don't re-download.
 - `node` is the frame's node ID (right-click frame → Copy link → `node-id=1%3A2` → `1:2`).
 - `card.image` takes a local path directly — skip Figma entirely if the PNG already exists.
+- Frames pulled this way should match the video's chosen visual direction
+  (DESIGN.md) — design them in the same file, same palette.
 
 ## Iteration loop
 
