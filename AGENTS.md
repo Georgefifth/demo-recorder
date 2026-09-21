@@ -33,7 +33,7 @@ type Scene = {
   url?: string;                    // page to open (exactly one of url|card)
   card?: {
     title?: string; sub?: string; foot?: string; kicker?: string;
-    image?: string;                                // local PNG/JPG path (full-bleed card)
+    image?: string;                                // local path OR https URL (downloaded+inlined)
     figma?: { file: string; node: string; scale?: 1|2|3|4 };  // optional plugin
     // style overrides — pick per project, don't default:
     preset?: "dark-premium"|"terminal"|"editorial"|"swiss"|"playful"|"neo-brutal"|"luxury";
@@ -196,29 +196,42 @@ from Figma instead of the HTML template:
 
 ## Script & structure — learned from studying winning demos
 
-**Write explanatory prose, not feature bullets.** The good demos narrate
-*why*: "This prevents the model from optimizing away the places we actually
-care about" beats "Users can pin locations." Every action on screen should
-get a reason, not a label.
+**A demo video is the project's THINKING made visible, not a feature tour.**
+A video that only shows the product working reads as a walkthrough, not a
+pitch. Judges fund the reasoning: the problem, the insight, the plan, the
+scaling path. If your scenes.js is only url+actions, it's incomplete.
 
-**Structure that works** (4 min / 250s budget):
+**Write explanatory prose, not feature bullets.** Narrate *why*: "This
+prevents the model from optimizing away the places we actually care about"
+beats "Users can pin locations." Every on-screen action gets a reason.
 
-1. **Hook + demo first** — open on the product doing the thing; earn the
-   right to explain it. The problem slide can come AFTER the demo.
-2. **How it's built** — architecture/stack with rationale ("local
-   persistence first, cloud sync in week 3 — start simple").
-   A hand-drawn diagram (Excalidraw → PNG → `card.image`) reads as
-   authentic and is faster than polished art.
-3. **Plan** — a concrete timeline/roadmap slide; judges fund plans, not
-   just products.
-4. **Who + why it scales** — audience, the before/after, the expansion path.
+**Structure that works** (~3–4 min budget):
 
-**Opener doesn't have to be a title card** — a collage/photo/meme frame
-(`card.image`) can be a warmer hook than clean typography.
+1. **Hook** — problem/context montage or bold claim. A collage/photo/meme
+   frame (`card.image`) can be a warmer opener than clean typography.
+2. **Context slides** — 1–3 presentation beats establishing the problem and
+   the insight BEFORE the product appears.
+3. **Live demo** — the product doing the thing (use `session` to keep state
+   across slide interruptions).
+4. **How it's built** — architecture/stack with rationale ("local
+   persistence first, cloud sync in week 3"). Hand-drawn diagrams
+   (Excalidraw → PNG) read as authentic.
+5. **Plan** — concrete timeline/roadmap; judges fund plans.
+6. **Who + scale** — audience, before/after, expansion path.
 
-**No real UI yet?** Generate mockup screens in Google Stitch (or design in
-Figma), polish in Figma, then pull frames via `card.figma`/`card.image` —
-fake-UI walkthroughs are legitimate for concept demos.
+**Presentation scenes deserve designed assets**, not just text cards:
+
+- Prefer Figma/Stitch-designed frames (`card.figma` or exported PNGs via
+  `card.image`) over the plain HTML template for narrative slides.
+- **Caption safe area**: burned-in subtitles occupy the bottom ~180px of
+  1080p. Keep slide text/footers above that zone — a footer at the very
+  bottom WILL sit under the captions.
+- **Bring in topical imagery** — `card.image` accepts https URLs, so a
+  fitting photo/screenshot found on the web can sit inside a slide scene
+  directly. Design richer composites in Figma when a bare image isn't enough.
+- No real UI yet? Generate mockups in Google Stitch, polish in Figma,
+  pull frames into scenes — fake-UI walkthroughs are legitimate for
+  concept demos.
 
 ## Iteration loop
 
