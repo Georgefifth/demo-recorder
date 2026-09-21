@@ -2,8 +2,8 @@
 // Narrative arc: title → problem hook → live demo → how it works → safety suite
 // → roadmap → CTA. Session "app" keeps one continuous page so splash/routes/
 // Safe Walk state survives the mid-demo slide overlays.
-// Slides: /home/yap/Hack/Acodemic/assets/{s1,s2,s3}.png (HTML-rendered; Figma
-// file pHHhMPNGFezhSBlCUCvhyo reserved for future redesign).
+// Slides live in Figma: file pHHhMPNGFezhSBlCUCvhyo, frames 8:2/8:8/8:29
+// (HTML source kept at /home/yap/Hack/Acodemic/assets/slides.html for reference).
 module.exports = [
   { name: "title", duration: 4,
     card: { preset: "dark-premium", accent: "#a78bfa",
@@ -15,7 +15,7 @@ module.exports = [
 
   // ── presentation first: the problem, before the product appears ──
   { name: "hook", duration: 6,
-    card: { image: "/home/yap/Hack/Acodemic/assets/s1.png" },
+    card: { figma: { file: "pHHhMPNGFezhSBlCUCvhyo", node: "8:2", scale: 2 } },
     vo: "Nine in ten women say street harassment shapes how they walk home — and most route planners only optimize for speed. HerWay optimizes for something else." },
 
   // ── session "app": one continuous walkthrough ──
@@ -46,7 +46,7 @@ module.exports = [
 
   // ── how it works: designed slide overlays the live map — state survives ──
   { name: "model", session: "app", duration: 6,
-    card: { image: "/home/yap/Hack/Acodemic/assets/s2.png" },
+    card: { figma: { file: "pHHhMPNGFezhSBlCUCvhyo", node: "8:8", scale: 2 } },
     vo: "Under the hood it's four signals — lighting, foot traffic, open-late storefronts, and incident reports — weighted by time of day. Every score explains itself. No black box." },
 
   { name: "report", session: "app",
@@ -98,7 +98,7 @@ module.exports = [
 
   // ── roadmap + scale: the plan, not just the product ──
   { name: "roadmap", session: "app", duration: 6.5, pause: 0.6,
-    card: { image: "/home/yap/Hack/Acodemic/assets/s3.png" },
+    card: { figma: { file: "pHHhMPNGFezhSBlCUCvhyo", node: "8:29", scale: 2 } },
     vo: "Today it's a seeded demo model that never breaks. Next, real OpenStreetMap and city data — then guardian networks and campus partnerships." },
 
   { name: "cta", session: "app", duration: 4.5,
