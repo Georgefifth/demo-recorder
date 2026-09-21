@@ -39,6 +39,11 @@ type Scene = {
     preset?: "dark-premium"|"terminal"|"editorial"|"swiss"|"playful"|"neo-brutal"|"luxury";
     accent?: string; bg1?: string; bg2?: string; theme?: "light";
   };
+  session?: string;                // share ONE browser page across consecutive
+                                   // scenes with the same name — state persists
+                                   // (logins, clicked-open panels, scroll pos).
+                                   // A card scene inside a session renders as an
+                                   // overlay ON that page — no reload, no nav.
   duration?: number;               // card scenes only — seconds on screen (default 3)
   actions?: Action[];              // url scenes only
   vo?: string;                     // voiceover + caption text for this scene
@@ -98,6 +103,10 @@ good demo videos — it happens automatically, no action syntax needed.
 6. **No surprise navigations** — stay on the URLs you were given or the user's
    own project. Never browse to arbitrary third-party sites.
 7. **One idea per scene.** If a scene needs >4 actions, split it.
+   Splitting ACROSS a product's interactive flow? Use `session: "x"` on the
+   whole run — otherwise each url scene reloads the page and state is lost
+   (e.g. a "start" button that reveals the real UI). Session scenes must be
+   consecutive; the first one needs `url`, continuations may omit it.
 8. Card scenes: `kicker` defaults to "demo". Keep titles ≤ 5 words.
 
 ## Worked example — scenes/phishlens.js

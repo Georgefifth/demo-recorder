@@ -31,7 +31,9 @@
   <div class="sub" id="sub"></div>
   <div class="foot" id="foot"></div>
 </div><script>
-  const q = new URLSearchParams(location.search);
+  // params via URL query (?kicker=..) or injected global (iframe srcdoc overlay)
+  const P = window.__CARD_PARAMS__ || null;
+  const q = P ? { get: (k) => P[k] ?? null } : new URLSearchParams(location.search);
   if (q.get('image')) {            // pre-rendered card (e.g. Figma export) — full-bleed
     document.body.innerHTML = '<img src="' + q.get('image') +
       '" style="position:fixed;inset:0;width:100%;height:100%;object-fit:contain;background:#05080f">';
