@@ -23,6 +23,7 @@ function parseArgs(argv) {
     else if (a === "--dry") args.dry = true;
     else if (a === "--headed") args.headed = true;
     else if (a === "--no-cursor") args.cursor = false;
+    else if (a === "--no-zoom") args.zoom = false;
     else if (a.startsWith("--")) { const [k, v] = a.slice(2).split("="); args[k] = v; }
     else args.scenesFile = a;
   }

@@ -76,6 +76,12 @@ so extensions work **fully headless — no display needed, zero screen impact**.
 arrow flies to each target before click/fill, with a click ripple — needed
 because capture has no OS cursor).
 
+`--no-zoom` disables focus zoom (on by default for url scenes): every aim
+coordinate is logged to `timestamps.json`, and post.js animates a crop that
+zooms ~1.55× toward each clicked/filled element, holds ~1.3s, then eases
+out or pans to the next focus. This is the "attention directing" you see in
+good demo videos — it happens automatically, no action syntax needed.
+
 ## Hard rules — the ways models break this
 
 1. **Validate before running**: `--check` is free. Fix every ✗.
@@ -83,7 +89,8 @@ because capture has no OS cursor).
    might not exist yet. `page.goto` waits for DOM only, not your widget.
 3. **VO budget**: ~2.5 words/sec reads naturally. A scene's visible duration
    should roughly match its VO — long VO = frozen frame staring at the viewer.
-   Total hackathon demos: 30–60s, 4–8 scenes.
+   Total hackathon demos: 30–90s short-form is fine; up to ~4min if the video
+   also carries plan/architecture sections (see Script & structure below).
 4. **Captions are derived from `vo`** — write VO as clean, captionable prose.
    Put punctuation in; it becomes subtitle phrasing.
 5. **`typewrite: true`** on `fill` for visible typing (nicer on camera) — but
@@ -177,6 +184,32 @@ from Figma instead of the HTML template:
 - `card.image` takes a local path directly — skip Figma entirely if the PNG already exists.
 - Frames pulled this way should match the video's chosen visual direction
   (DESIGN.md) — design them in the same file, same palette.
+
+## Script & structure — learned from studying winning demos
+
+**Write explanatory prose, not feature bullets.** The good demos narrate
+*why*: "This prevents the model from optimizing away the places we actually
+care about" beats "Users can pin locations." Every action on screen should
+get a reason, not a label.
+
+**Structure that works** (4 min / 250s budget):
+
+1. **Hook + demo first** — open on the product doing the thing; earn the
+   right to explain it. The problem slide can come AFTER the demo.
+2. **How it's built** — architecture/stack with rationale ("local
+   persistence first, cloud sync in week 3 — start simple").
+   A hand-drawn diagram (Excalidraw → PNG → `card.image`) reads as
+   authentic and is faster than polished art.
+3. **Plan** — a concrete timeline/roadmap slide; judges fund plans, not
+   just products.
+4. **Who + why it scales** — audience, the before/after, the expansion path.
+
+**Opener doesn't have to be a title card** — a collage/photo/meme frame
+(`card.image`) can be a warmer hook than clean typography.
+
+**No real UI yet?** Generate mockup screens in Google Stitch (or design in
+Figma), polish in Figma, then pull frames via `card.figma`/`card.image` —
+fake-UI walkthroughs are legitimate for concept demos.
 
 ## Iteration loop
 
