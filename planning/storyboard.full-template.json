@@ -1,0 +1,107 @@
+{
+  "project_name": "AeroPulse Micro-Actuator",
+  "tagline": "Full 7-Scene Technical Presentation Template (3-Minute Arc)",
+  "preset": "dark-premium",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "bgm": "cyber-pulse",
+  "scenes": [
+    {
+      "scene_id": "opening",
+      "kicker": "SCENE 01 · OPENING",
+      "title": "AeroPulse Closed-Loop Micro-Actuator",
+      "subtitle": "Sub-micron piezo-optical alignment module for biomedical instrumentation",
+      "duration": 15,
+      "narration": "AeroPulse delivers 'sub-micron' optical actuation with 1.8ms deterministic control latency.",
+      "visual_type": "opening_title",
+      "fact_ids": ["fact_closed_loop_latency"],
+      "assets": ["images/prototype_front.svg"],
+      "badges": ["1.8ms CLOSED-LOOP DSP", "420Hz PIEZO STAGE", "99.4% REPEATABILITY"]
+    },
+    {
+      "scene_id": "problem",
+      "kicker": "SCENE 02 · PROBLEM ANALYSIS",
+      "title": "Why Open-Loop Stepper Stages Fail Under Thermal Drift",
+      "subtitle": "Existing alignment workflows suffer from backlash and round-trip controller jitter",
+      "duration": 25,
+      "narration": "Conventional open-loop stages accumulate thermal drift and 14.5ms USB bus jitter, causing alignment loss.",
+      "visual_type": "problem_flow",
+      "fact_ids": ["fact_closed_loop_latency"],
+      "animations": [
+        { "type": "highlight", "target": "step_manual", "text": "+42s Calibration Drift", "start": 3, "duration": 8 },
+        { "type": "highlight", "target": "step_cloud", "text": "480ms Bus Jitter", "start": 12, "duration": 9 }
+      ]
+    },
+    {
+      "scene_id": "concept",
+      "kicker": "SCENE 03 · ENGINEERING CONCEPT",
+      "title": "Four-Layer Exploded Electro-Mechanical Stack",
+      "subtitle": "Coaxial optical feedback coupled directly to an FPGA-driven titanium flexure",
+      "duration": 30,
+      "narration": "Inside the four-layer stack, the 'Main Assembly' FPGA core links coaxial optics directly to the 420Hz piezo flexure stage.",
+      "visual_type": "exploded_view",
+      "fact_ids": ["fact_exploded_assembly", "fact_closed_loop_latency"],
+      "assets": ["models/assembly_schematic.svg"],
+      "animations": [
+        { "type": "explode", "target": "assembly", "start": 1, "duration": 28 },
+        { "type": "highlight", "target": "main_component", "text": "1.8ms FPGA Sensor Fusion", "start": 5, "duration": 10 },
+        { "type": "label", "target": "actuator_stage", "text": "Zero-Backlash Titanium Flexure", "start": 16, "duration": 10 }
+      ]
+    },
+    {
+      "scene_id": "prototype",
+      "kicker": "SCENE 04 · PROTOTYPE DEMONSTRATION",
+      "title": "Physical Benchtop Rig & Interferometer Trace",
+      "subtitle": "Annotated hardware-in-the-loop step response capture",
+      "duration": 40,
+      "narration": "Hardware bench testing verifies 99.4% positional repeatability under live closed-loop load.",
+      "visual_type": "real_footage_with_annotations",
+      "fact_ids": ["fact_bench_repeatability"],
+      "assets": ["images/prototype_front.svg", "footage/prototype_demo.mp4"],
+      "animations": [
+        { "type": "highlight", "target": "main_component", "text": "Main Assembly", "start": 5, "duration": 10, "x": 38, "y": 48, "w": 32, "h": 34 },
+        { "type": "label", "target": "step_trace", "text": "420Hz Step Lock", "start": 16, "duration": 12, "x": 68, "y": 42, "w": 28, "h": 30 }
+      ]
+    },
+    {
+      "scene_id": "validation",
+      "kicker": "SCENE 05 · TECHNICAL VALIDATION",
+      "title": "Empirical Benchmarks & Current Scope Boundaries",
+      "subtitle": "Measured across 10,000 cycles; autonomous multi-sample loader remains unverified",
+      "duration": 35,
+      "narration": "Bench tests confirm 1.8ms latency and 99.4% repeatability, while multi-sample automation remains scheduled for Milestone 3.",
+      "visual_type": "technical_validation",
+      "fact_ids": ["fact_closed_loop_latency", "fact_bench_repeatability"],
+      "metrics": [
+        { "id": "latency", "label": "Closed-Loop Latency", "value": 1.8, "unit": "ms", "baseline": 14.5, "status": "verified" },
+        { "id": "repeatability", "label": "Positional Repeatability", "value": 99.4, "unit": "%", "baseline": 84.0, "status": "verified" }
+      ],
+      "limitations": [
+        "Benchtop single-axis fixture only; multi-sample loader not yet integrated",
+        "Tested at 25°C ambient; thermal chamber sweep pending M3",
+        "Sterile autoclave enclosure scheduled for DFM revision"
+      ]
+    },
+    {
+      "scene_id": "roadmap",
+      "kicker": "SCENE 06 · DEVELOPMENT ROADMAP",
+      "title": "Engineering Milestones & Procurement Plan",
+      "subtitle": "Clear path from validated benchtop prototype to field pilot",
+      "duration": 25,
+      "narration": "With Milestone 1 and 2 bench validation complete, Milestone 3 focuses on DFM enclosure tooling and clinical pilot trials.",
+      "visual_type": "development_roadmap",
+      "fact_ids": ["fact_exploded_assembly"]
+    },
+    {
+      "scene_id": "closing",
+      "kicker": "SCENE 07 · CLOSING",
+      "title": "AeroPulse · Sub-Micron Precision, Verified in Hardware",
+      "subtitle": "Reproducible engineering telemetry · Open hardware documentation",
+      "duration": 10,
+      "narration": "Deterministic hardware. Fact-validated engineering telemetry.",
+      "visual_type": "closing_summary",
+      "fact_ids": ["fact_closed_loop_latency", "fact_bench_repeatability"]
+    }
+  ]
+}

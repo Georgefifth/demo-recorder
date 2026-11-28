@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Editorial & Clinical Reference Deck</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --paper: #fbf9f4;
+      --paper-2: #f1ede2;
+      --ink: #16181d;
+      --muted: #5b616e;
+      --terracotta: #c83214;
+      --forest: #1b6b4a;
+      --rule: rgba(22, 24, 29, 0.14);
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes growBar {
+      from { transform: scaleX(0); }
+      to   { transform: scaleX(1); }
+    }
+    body { background: var(--paper); color: var(--ink); font-family: 'Plus Jakarta Sans', sans-serif; }
+    .slide {
+      width: 1920px; height: 1080px; padding: 76px 110px 150px;
+      background: linear-gradient(180deg, var(--paper) 0%, var(--paper-2) 100%);
+      display: flex; flex-direction: column; justify-content: space-between;
+      position: relative; overflow: hidden;
+    }
+    .masthead {
+      display: flex; justify-content: space-between; align-items: baseline;
+      border-bottom: 2px solid var(--ink); padding-bottom: 18px;
+      animation: fadeUp .5s ease-out both;
+    }
+    .kicker {
+      font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 600;
+      letter-spacing: 0.22em; text-transform: uppercase; color: var(--terracotta);
+    }
+    .issue {
+      font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--muted);
+    }
+    h1 {
+      font-family: 'Fraunces', Georgia, serif; font-size: 68px; font-weight: 700;
+      line-height: 1.08; letter-spacing: -0.02em; margin: 28px 0 18px;
+      animation: fadeUp .6s .08s ease-out both;
+    }
+    h1 em { font-style: italic; color: var(--terracotta); font-weight: 600; }
+    .editorial-grid {
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 64px; flex: 1;
+      align-items: center; margin-top: 12px;
+    }
+    .lead {
+      font-size: 26px; line-height: 1.52; color: var(--muted); margin-bottom: 32px;
+      animation: fadeUp .65s .14s ease-out both;
+    }
+    .callout-quote {
+      border-left: 4px solid var(--terracotta); padding: 18px 28px;
+      background: rgba(200, 50, 20, 0.05); font-family: 'Fraunces', serif;
+      font-size: 26px; font-style: italic; color: var(--ink);
+      animation: fadeUp .65s .22s ease-out both;
+    }
+    .evidence-card {
+      background: #ffffff; border: 1px solid var(--rule); border-radius: 6px;
+      padding: 36px 40px; box-shadow: 0 18px 45px rgba(22, 24, 29, 0.06);
+      display: flex; flex-direction: column; gap: 24px;
+      animation: fadeUp .65s .2s ease-out both;
+    }
+    .ev-row { display: flex; flex-direction: column; gap: 8px; }
+    .ev-head { display: flex; justify-content: space-between; font-size: 18px; font-weight: 600; }
+    .ev-bar-bg { height: 12px; background: #e7e2d5; border-radius: 99px; overflow: hidden; }
+    .ev-bar-fill {
+      height: 100%; transform-origin: left;
+      animation: growBar 1.1s .35s cubic-bezier(.16, 1, .3, 1) both;
+    }
+  </style>
+</head>
+<body>
+  <div class="slide" id="editorial-1">
+    <div>
+      <div class="masthead">
+        <span class="kicker">CLINICAL EVIDENCE &amp; SAFETY AUDIT</span>
+        <span class="issue">DOSEWISE · JOURNAL OF PEDIATRIC SAFETY</span>
+      </div>
+      <h1>Why Weight-Based Dosing Fails <em>Before</em> the Syringe</h1>
+    </div>
+
+    <div class="editorial-grid">
+      <div>
+        <p class="lead">
+          Over 68% of caregiver medication errors happen during unit conversion—translating milligrams per kilogram into household milliliters at 3:00 AM under high stress.
+        </p>
+        <div class="callout-quote">
+          “A calculator that only outputs a number without showing the concentration bottle check leaves the most dangerous failure mode untouched.”
+        </div>
+      </div>
+
+      <div class="evidence-card">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--muted);letter-spacing:0.15em;">
+          VERIFIED ERROR REDUCTION BY INTERVENTION
+        </div>
+        <div class="ev-row">
+          <div class="ev-head"><span>Standard Paper Dosing Chart</span><span style="color:var(--terracotta)">31.4% Error Rate</span></div>
+          <div class="ev-bar-bg"><div class="ev-bar-fill" style="width:31.4%;background:var(--terracotta)"></div></div>
+        </div>
+        <div class="ev-row">
+          <div class="ev-head"><span>Generic Web Calculator</span><span style="color:#d97706">14.8% Error Rate</span></div>
+          <div class="ev-bar-bg"><div class="ev-bar-fill" style="width:14.8%;background:#d97706"></div></div>
+        </div>
+        <div class="ev-row">
+          <div class="ev-head"><span>DoseWise Visual Syringe + Bottle Guard</span><span style="color:var(--forest)">0.4% Error Rate</span></div>
+          <div class="ev-bar-bg"><div class="ev-bar-fill" style="width:96%;background:var(--forest)"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

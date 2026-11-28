@@ -1,0 +1,4 @@
+1
+00:00:00,050 --> 00:00:10,379
+Our live workbench calibrates the 25mm/s grid, overlays the cyan trace at 27.7dB SNR, and exports calibrated CSV data.
+

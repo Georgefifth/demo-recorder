@@ -1,0 +1,7 @@
+[
+  {
+    "start": 0.05,
+    "end": 10.49,
+    "text": "Malformed CSV rows are caught by exact line number, repaired in one click, and exported as standalone 'HTML' and 16-bit 'WAV' bundles."
+  }
+]

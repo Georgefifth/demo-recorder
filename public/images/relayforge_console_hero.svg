@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D1117"/>
+      <stop offset="100%" stop-color="#151B23"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer EFB Console Frame -->
+  <rect x="16" y="16" width="1168" height="688" rx="10" fill="url(#bgGrad)" stroke="#3D4D63" stroke-width="2"/>
+
+  <!-- Top Telemetry Header -->
+  <rect x="16" y="16" width="1168" height="68" rx="10" fill="#1C2430" stroke="#2A3444" stroke-width="1"/>
+  <rect x="38" y="32" width="38" height="36" rx="5" fill="#F59E0B"/>
+  <text x="57" y="56" font-family="JetBrains Mono, monospace" font-size="18" font-weight="700" fill="#0D1117" text-anchor="middle">RF</text>
+  <text x="92" y="48" font-family="IBM Plex Sans, sans-serif" font-size="20" font-weight="700" fill="#F0F4F8">RelayForge // Electronic Flight Bag Runbook Console</text>
+  <text x="92" y="68" font-family="JetBrains Mono, monospace" font-size="12" fill="#94A3B8">TICKET: INC-2026-0402 · COGNITIVE LOAD: -88.8% · AUDIT: RF-SHA-34F5DFFCE7</text>
+
+  <!-- Mode Switcher Pills -->
+  <rect x="760" y="30" width="130" height="38" rx="5" fill="#F59E0B"/>
+  <text x="825" y="54" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="700" fill="#0D1117" text-anchor="middle">1. Step Runner</text>
+  <rect x="900" y="30" width="130" height="38" rx="5" fill="#0D1117" stroke="#3D4D63"/>
+  <text x="965" y="54" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600" fill="#F0F4F8" text-anchor="middle">2. Shift Handoff</text>
+  <rect x="1040" y="30" width="124" height="38" rx="5" fill="#0D1117" stroke="#3D4D63"/>
+  <text x="1102" y="54" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600" fill="#F0F4F8" text-anchor="middle">3. AST Linter</text>
+
+  <!-- Live Parameter Injection Strip -->
+  <rect x="38" y="102" width="1124" height="92" rx="6" fill="#151B23" stroke="#2A3444" stroke-width="1.5"/>
+  <text x="56" y="126" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#F59E0B">LIVE PARAMETER INJECTION STRIP — 5/5 VARIABLES BOUND ACROSS ALL STEPS</text>
+
+  <g transform="translate(56, 138)">
+    <rect x="0" y="0" width="250" height="42" rx="4" fill="#0D1117" stroke="#10B981" stroke-width="1.5"/>
+    <text x="12" y="16" font-family="JetBrains Mono, monospace" font-size="10" fill="#94A3B8">{{namespace}}</text>
+    <text x="12" y="33" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#6EE7B7">checkout-prod</text>
+
+    <rect x="268" y="0" width="250" height="42" rx="4" fill="#0D1117" stroke="#10B981" stroke-width="1.5"/>
+    <text x="280" y="16" font-family="JetBrains Mono, monospace" font-size="10" fill="#94A3B8">{{deployment}}</text>
+    <text x="280" y="33" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#6EE7B7">payment-router</text>
+
+    <rect x="536" y="0" width="320" height="42" rx="4" fill="#0D1117" stroke="#10B981" stroke-width="1.5"/>
+    <text x="548" y="16" font-family="JetBrains Mono, monospace" font-size="10" fill="#94A3B8">{{suspect_node}}</text>
+    <text x="548" y="33" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#6EE7B7">ip-10-42-18-91.ec2.internal</text>
+
+    <rect x="874" y="0" width="212" height="42" rx="4" fill="#0D1117" stroke="#10B981" stroke-width="1.5"/>
+    <text x="886" y="16" font-family="JetBrains Mono, monospace" font-size="10" fill="#94A3B8">{{good_revision}}</text>
+    <text x="886" y="33" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#6EE7B7">41</text>
+  </g>
+
+  <!-- Left Procedural Step Rail -->
+  <rect x="38" y="212" width="310" height="426" rx="6" fill="#151B23" stroke="#2A3444" stroke-width="1.5"/>
+  <text x="56" y="240" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#94A3B8">PROCEDURAL RAIL (2/5 DONE)</text>
+  <rect x="56" y="252" width="274" height="6" rx="3" fill="#0D1117"/>
+  <rect x="56" y="252" width="118" height="6" rx="3" fill="#10B981"/>
+
+  <!-- Step Items -->
+  <rect x="56" y="272" width="274" height="54" rx="4" fill="#0D1117" stroke="#10B981"/>
+  <text x="70" y="293" font-family="JetBrains Mono, monospace" font-size="11" fill="#10B981">STEP 1 · DONE</text>
+  <text x="70" y="313" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600" fill="#F0F4F8">Snapshot Pod Health &amp; Logs</text>
+
+  <rect x="56" y="336" width="274" height="54" rx="4" fill="#0D1117" stroke="#10B981"/>
+  <text x="70" y="357" font-family="JetBrains Mono, monospace" font-size="11" fill="#10B981">STEP 2 · DONE</text>
+  <text x="70" y="377" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600" fill="#F0F4F8">Pause Rollout &amp; Autoscaler</text>
+
+  <rect x="56" y="400" width="274" height="62" rx="4" fill="#1C2430" stroke="#F59E0B" stroke-width="2.5"/>
+  <text x="70" y="422" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#EF4444">STEP 3 · DESTRUCTIVE GATE [ACTIVE]</text>
+  <text x="70" y="445" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="700" fill="#F0F4F8">Cordon &amp; Drain Suspect Node</text>
+
+  <rect x="56" y="472" width="274" height="54" rx="4" fill="#0D1117" stroke="#2A3444"/>
+  <text x="70" y="493" font-family="JetBrains Mono, monospace" font-size="11" fill="#94A3B8">STEP 4 · PENDING</text>
+  <text x="70" y="513" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#CBD5E1">Roll Back to Revision 41</text>
+
+  <rect x="56" y="568" width="274" height="48" rx="5" fill="#F59E0B"/>
+  <text x="193" y="597" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="700" fill="#0D1117" text-anchor="middle">Forge Shift Handoff Packet [H]</text>
+
+  <!-- Right Single-Step Active Focus Card -->
+  <rect x="368" y="212" width="794" height="426" rx="6" fill="#151B23" stroke="#EF4444" stroke-width="2"/>
+  <text x="392" y="242" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#F59E0B">PHASE 2: DESTRUCTIVE ISOLATION // STEP 3 OF 5 (SINGLE-STEP FOCUS MODE)</text>
+  <text x="392" y="272" font-family="IBM Plex Sans, sans-serif" font-size="22" font-weight="700" fill="#F0F4F8">Step 3: Cordon &amp; Drain Suspect Worker Node</text>
+
+  <rect x="936" y="226" width="202" height="28" rx="4" fill="#3B1219" stroke="#EF4444"/>
+  <text x="1037" y="245" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#FCA5A5" text-anchor="middle">DESTRUCTIVE SAFETY GATE</text>
+
+  <!-- Safety Gate Interlock Box -->
+  <rect x="392" y="292" width="746" height="86" rx="6" fill="#2A1215" stroke="#EF4444" stroke-width="1.5"/>
+  <text x="412" y="316" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#F87171">DESTRUCTIVE OPERATION INTERLOCK — EXPLICIT CONFIRMATION REQUIRED</text>
+  <rect x="412" y="332" width="22" height="22" rx="3" fill="#10B981"/>
+  <path d="M417 343 L422 348 L430 337" stroke="#0D1117" stroke-width="3" fill="none"/>
+  <text x="446" y="348" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600" fill="#F0F4F8">Verified target node ip-10-42-18-91.ec2.internal &amp; PodDisruptionBudget &gt;= 2</text>
+
+  <!-- Live Interpolated Command Block -->
+  <rect x="392" y="394" width="746" height="106" rx="6" fill="#090D12" stroke="#3D4D63"/>
+  <text x="412" y="418" font-family="JetBrains Mono, monospace" font-size="11" fill="#94A3B8">COMMAND BLOCK #1 (BASH) · ALL VARIABLES BOUND</text>
+  <text x="412" y="448" font-family="JetBrains Mono, monospace" font-size="14" fill="#F0F4F8">kubectl cordon <tspan fill="#6EE7B7" font-weight="700">ip-10-42-18-91.ec2.internal</tspan></text>
+  <text x="412" y="476" font-family="JetBrains Mono, monospace" font-size="14" fill="#F0F4F8">kubectl drain <tspan fill="#6EE7B7" font-weight="700">ip-10-42-18-91.ec2.internal</tspan> --ignore-daemonsets --force</text>
+
+  <!-- Secret Redaction & Primary CTA Row -->
+  <rect x="392" y="516" width="440" height="48" rx="4" fill="#0F2922" stroke="#10B981"/>
+  <text x="410" y="545" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#6EE7B7">AUTO-REDACTOR: 2 LEAKED SECRETS SCRUBBED FROM LOGS</text>
+
+  <rect x="850" y="516" width="288" height="48" rx="4" fill="#F59E0B"/>
+  <text x="994" y="545" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="700" fill="#0D1117" text-anchor="middle">Mark Step 3 Complete [Space]</text>
+
+  <!-- Bottom ARIA Live Speech Telemetry Bar -->
+  <rect x="16" y="654" width="1168" height="50" rx="8" fill="#1C2430" stroke="#3D4D63"/>
+  <circle cx="44" cy="679" r="6" fill="#10B981"/>
+  <text x="62" y="684" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#F0F4F8">ARIA LIVE SPEECH MONITOR: Step 3 safety gate confirmed. Ready to execute or forge handoff [H].</text>
+</svg>

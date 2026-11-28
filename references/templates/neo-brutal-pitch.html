@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Neo-Brutalist Startup Pitch Reference Deck</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    @keyframes popCard {
+      0%   { opacity: 0; transform: translateY(24px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    body { background: #f4f3ee; color: #111; font-family: 'Space Grotesk', sans-serif; }
+    .slide {
+      width: 1920px; height: 1080px; padding: 70px 96px 140px;
+      background-color: #f4f3ee;
+      background-image: radial-gradient(#111 1.5px, transparent 1.5px);
+      background-size: 32px 32px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .top-row {
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .sticker {
+      background: #ff471a; color: #fff; font-family: 'JetBrains Mono', monospace;
+      font-size: 18px; font-weight: 800; padding: 10px 22px;
+      border: 3px solid #111; box-shadow: 5px 5px 0 #111;
+      text-transform: uppercase; letter-spacing: 0.1em;
+    }
+    .pill-yellow {
+      background: #facc15; color: #111; font-family: 'JetBrains Mono', monospace;
+      font-size: 16px; font-weight: 800; padding: 8px 20px;
+      border: 3px solid #111; box-shadow: 4px 4px 0 #111;
+      transform: rotate(-1.5deg);
+    }
+    h1 {
+      font-size: 74px; font-weight: 700; line-height: 1.04;
+      letter-spacing: -0.03em; margin: 24px 0 32px;
+    }
+    .highlight {
+      background: #facc15; padding: 0 14px; border: 3px solid #111;
+      box-shadow: 4px 4px 0 #111; display: inline-block;
+    }
+    .cards-3 {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; flex: 1;
+    }
+    .b-card {
+      background: #fff; border: 4px solid #111; box-shadow: 10px 10px 0 #111;
+      padding: 38px; display: flex; flex-direction: column; justify-content: space-between;
+      animation: popCard .55s cubic-bezier(.16, 1, .3, 1) both;
+    }
+    .b-card.featured { background: #dbeafe; }
+    .b-tag {
+      font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 800;
+      background: #111; color: #fff; padding: 6px 14px; align-self: flex-start;
+    }
+    .b-title { font-size: 34px; font-weight: 700; margin: 20px 0 12px; line-height: 1.15; }
+    .b-body { font-size: 21px; line-height: 1.45; color: #27272a; }
+    .b-stat {
+      font-family: 'JetBrains Mono', monospace; font-size: 28px; font-weight: 800;
+      padding-top: 18px; border-top: 3px solid #111;
+    }
+  </style>
+</head>
+<body>
+  <div class="slide" id="brutal-1">
+    <div>
+      <div class="top-row">
+        <span class="sticker">PROBLEM &amp; THESIS</span>
+        <span class="pill-yellow">NO MORE 50-TAB SHOPPING FATIGUE</span>
+      </div>
+      <h1>Search Engines Give You <span class="highlight">500 Noisy Links.</span><br>We Give You 3 Defensible Picks.</h1>
+    </div>
+
+    <div class="cards-3">
+      <div class="b-card" style="animation-delay:.08s">
+        <div>
+          <span class="b-tag">01 · THE TRAP</span>
+          <div class="b-title">Sponsored Slop Everywhere</div>
+          <div class="b-body">Legacy marketplaces optimize for ad impressions, burying genuine high-utility products on page four.</div>
+        </div>
+        <div class="b-stat" style="color:#dc2626">73% Cart Abandonment</div>
+      </div>
+
+      <div class="b-card featured" style="animation-delay:.18s">
+        <div>
+          <span class="b-tag" style="background:#2563eb">02 · THE SHIFT</span>
+          <div class="b-title">Hard Receipts on Every Pick</div>
+          <div class="b-body">Every recommendation shows green checkmarks per constraint met—plus an honest reason you might skip it.</div>
+        </div>
+        <div class="b-stat" style="color:#2563eb">100% Grounded Catalog</div>
+      </div>
+
+      <div class="b-card" style="animation-delay:.28s">
+        <div>
+          <span class="b-tag">03 · THE LOOP</span>
+          <div class="b-title">Editable Memory Chips</div>
+          <div class="b-body">Tap "cheaper" or remove a constraint chip at the top; the catalog re-solves deterministically in under 1 second.</div>
+        </div>
+        <div class="b-stat" style="color:#16a34a">1-Tap Refinement</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

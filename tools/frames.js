@@ -2,8 +2,9 @@
 "use strict";
 
 // tools/frames.js — render elements of a local HTML file to PNG slides.
-// The standard way to author presentation slides without Figma:
-//   write slides.html (1920×1080 blocks) → shoot each <div id> → card.image.
+// Waits for Google Fonts AND entrance CSS animations to settle before shooting,
+// though live HTML slides (`card: { html: "slides.html", slide: "#s1" }`) are
+// preferred so animations play live in the video.
 //
 //   node tools/frames.js slides.html '#s1:s1.png' '#s2:s2.png' [--size=1920x1080]
 //   node tools/frames.js slides.html            → shots every top-level .slide
@@ -19,8 +20,15 @@ const { chromium } = require("playwright");
 
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: w, height: h } });
-  await p.goto("file://" + path.resolve(file));
+  await p.goto("file://" + path.resolve(file), { waitUntil: "networkidle" });
   await p.evaluate(() => document.fonts.ready);
+  // Fast-forward any CSS entrance animations so static PNGs capture the final settled state
+  await p.evaluate(() => {
+    for (const anim of document.getAnimations()) {
+      try { anim.finish(); } catch {}
+    }
+  });
+  await p.waitForTimeout(200);
 
   let jobs = pairs.map((a) => { const [sel, out] = a.split(":"); return { sel, out }; });
   if (!jobs.length)

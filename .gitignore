@@ -1,3 +1,7 @@
 node_modules/
+.venv/
+.momen-mcp/
 out/
+*.work/
+*.raw.mp3
 *.log

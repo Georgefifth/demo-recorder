@@ -1,0 +1,7 @@
+[
+  {
+    "start": 0.05,
+    "end": 8.0,
+    "text": "Chrome only scrubs headers at 20.0% recall, while Cloudflare's regex misses 'JSON bodies' and corrupts quotes."
+  }
+]

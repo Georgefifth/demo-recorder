@@ -1,0 +1,205 @@
+{
+  "project_name": "AeroPulse Micro-Actuator",
+  "tagline": "Sub-Micron Closed-Loop Piezo-Optical Actuation System",
+  "preset": "dark-premium",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "bgm": "cyber-pulse",
+  "scenes": [
+    {
+      "scene_id": "opening",
+      "kicker": "PROTOTYPE PROGRESS UPDATE",
+      "title": "AeroPulse Closed-Loop Micro-Actuator",
+      "subtitle": "Deterministic piezo-optical alignment with 1.8ms sensor-to-stage response",
+      "duration": 7.38,
+      "narration": "AeroPulse: 'sub-micron' optical actuation in 1.8ms.",
+      "visual_type": "opening_title",
+      "fact_ids": [
+        "fact_closed_loop_latency"
+      ],
+      "assets": [
+        "images/prototype_front.svg"
+      ],
+      "badges": [
+        "1.8ms CLOSED-LOOP DSP",
+        "420Hz PIEZO FLEXURE",
+        "99.4% BENCH REPEATABILITY"
+      ],
+      "animations": [
+        {
+          "type": "highlight",
+          "target": "COAXIAL OPTICS",
+          "text": "Coaxial Optical Aperture",
+          "subtext": "Zero-parallax beam alignment",
+          "start": 0.78,
+          "duration": 5.44,
+          "x": 50,
+          "y": 46,
+          "w": 38,
+          "h": 42
+        }
+      ],
+      "audio_file": "audio/opening.mp3",
+      "captions": [
+        {
+          "start": 0.05,
+          "end": 5.79,
+          "text": "AeroPulse: 'sub-micron' optical actuation in 1.8ms."
+        }
+      ]
+    },
+    {
+      "scene_id": "exploded_view",
+      "kicker": "MECHANICAL & DSP ARCHITECTURE",
+      "title": "Four-Layer Exploded Assembly",
+      "subtitle": "Coaxial sensor shroud, deterministic FPGA compute core, and zero-backlash piezo stage",
+      "duration": 8.54,
+      "narration": "Our 'Main Assembly' FPGA links coaxial optics to a 420Hz piezo stage.",
+      "visual_type": "exploded_view",
+      "fact_ids": [
+        "fact_exploded_assembly",
+        "fact_closed_loop_latency"
+      ],
+      "assets": [
+        "models/assembly_schematic.svg"
+      ],
+      "exploded_parts": [
+        {
+          "id": "optical_shroud",
+          "name": "Optical Sensor Shroud",
+          "spec": "CNC 6061-T6 · COAXIAL PORT",
+          "role": "Shields interferometric photodiode array from ambient thermal drift",
+          "layer": -1.6
+        },
+        {
+          "id": "main_component",
+          "name": "Main Assembly · FPGA DSP Core",
+          "spec": "CORTEX-M7 + LATTICE FPGA",
+          "role": "Executes deterministic sensor fusion loop in 1.8ms",
+          "layer": -0.5
+        },
+        {
+          "id": "actuator_stage",
+          "name": "Piezo Flexure Stage",
+          "spec": "420Hz STEP · ZERO BACKLASH",
+          "role": "Monolithic titanium flexure translating voltage to sub-micron stroke",
+          "layer": 0.6
+        },
+        {
+          "id": "base_manifold",
+          "name": "Thermal Isolation Base",
+          "spec": "KINEMATIC DOVETAIL MOUNT",
+          "role": "Decouples stage heat path from optical bench",
+          "layer": 1.7
+        }
+      ],
+      "animations": [
+        {
+          "type": "explode",
+          "target": "assembly",
+          "start": 0.33,
+          "duration": 7.88
+        },
+        {
+          "type": "highlight",
+          "target": "main_component",
+          "text": "Main Assembly: 1.8ms FPGA Closed-Loop Controller",
+          "start": 1.31,
+          "duration": 3.45
+        },
+        {
+          "type": "label",
+          "target": "actuator_stage",
+          "text": "420Hz Monolithic Piezo Flexure Stage",
+          "start": 4.76,
+          "duration": 3.45
+        }
+      ],
+      "audio_file": "audio/exploded_view.mp3",
+      "captions": [
+        {
+          "start": 0.05,
+          "end": 6.94,
+          "text": "Our 'Main Assembly' FPGA links coaxial optics to a 420Hz piezo stage."
+        }
+      ]
+    },
+    {
+      "scene_id": "prototype",
+      "kicker": "BENCHTOP HARDWARE VERIFICATION",
+      "title": "Live Rig Telemetry & Step Response",
+      "subtitle": "Real-time interferometer capture on physical benchtop fixture",
+      "duration": 6.95,
+      "narration": "Bench tests verify 99.4% stage repeatability.",
+      "visual_type": "real_footage_with_annotations",
+      "fact_ids": [
+        "fact_bench_repeatability"
+      ],
+      "assets": [
+        "images/prototype_front.svg",
+        "footage/prototype_demo.mp4"
+      ],
+      "animations": [
+        {
+          "type": "highlight",
+          "target": "main_component",
+          "text": "Main Assembly · 1.8ms Loop Lock",
+          "subtext": "Zero overshoot across 420Hz step train",
+          "start": 0.58,
+          "duration": 3.09,
+          "x": 38,
+          "y": 48,
+          "w": 34,
+          "h": 36
+        },
+        {
+          "type": "label",
+          "target": "telemetry_lock",
+          "text": "99.4% Positional Repeatability",
+          "subtext": "Verified over 10,000 benchtop cycles",
+          "start": 3.28,
+          "duration": 3.09,
+          "x": 68,
+          "y": 42,
+          "w": 28,
+          "h": 30
+        }
+      ],
+      "audio_file": "audio/prototype.mp3",
+      "captions": [
+        {
+          "start": 0.05,
+          "end": 5.39,
+          "text": "Bench tests verify 99.4% stage repeatability."
+        }
+      ]
+    },
+    {
+      "scene_id": "closing",
+      "kicker": "TECHNICAL SUMMARY",
+      "title": "AeroPulse · Ready for Milestone 3 Pilot",
+      "subtitle": "Code-driven reproducible presentation · Fact-validated hardware evidence",
+      "duration": 3.93,
+      "narration": "Verified hardware telemetry.",
+      "visual_type": "closing_summary",
+      "fact_ids": [
+        "fact_closed_loop_latency",
+        "fact_bench_repeatability"
+      ],
+      "badges": [
+        "LATENCY::1.8ms Closed-Loop DSP",
+        "REPEATABILITY::99.4% at 420Hz",
+        "NEXT MILESTONE::M3 DFM & Field Trial"
+      ],
+      "audio_file": "audio/closing.mp3",
+      "captions": [
+        {
+          "start": 0.05,
+          "end": 2.38,
+          "text": "Verified hardware telemetry."
+        }
+      ]
+    }
+  ]
+}

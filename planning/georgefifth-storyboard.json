@@ -1,0 +1,414 @@
+{
+  "project_name": "THE BUILD LOG · GEORGEFIFTH.XYZ",
+  "tagline": "A Hero's Journey Through 37 Hackathon Dungeons",
+  "preset": "luxury",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "bgm": "warm-keys",
+  "scenes": [
+    {
+      "scene_id": "opening",
+      "kicker": "SAVE FILE: GEORGEFIFTH · VER.3.0",
+      "title": "THE BUILD LOG · 37 Hackathon Dungeons",
+      "subtitle": "An interactive RPG save-file chronicling what I built, what broke, and what I learned.",
+      "duration": 15.93,
+      "narration": "Welcome to 'The Build Log' at georgefifth.xyz. Instead of a static resume, this interactive RPG save file chronicles 37 hackathon dungeons, 17 shipped builds, and what I learned along the way.",
+      "visual_type": "opening_title",
+      "fact_ids": [
+        "fact_savefile_stats"
+      ],
+      "assets": [
+        "images/gf_hero_card.png"
+      ],
+      "badges": [
+        "17 SHIPPED BUILDS",
+        "16 BATTLES · 1 VICTORY",
+        "7 AWAITING VERDICT",
+        "37 QUEST STOPS"
+      ],
+      "animations": [
+        {
+          "type": "highlight",
+          "target": "SAVE FILE TELEMETRY",
+          "text": "16 Battles · 17 Builds · 1 Victory",
+          "subtext": "Live RPG campaign status header",
+          "start": 1.52,
+          "duration": 12.9,
+          "x": 50,
+          "y": 60,
+          "w": 46,
+          "h": 24
+        }
+      ],
+      "footer": "GEORGEFIFTH.XYZ · GITHUB.COM/GEORGEFIFTH · DEVPOST.COM/GEORGEFIFTH",
+      "audio_file": "audio/georgefifth_opening.mp3",
+      "captions": [
+        {
+          "start": 0.1,
+          "end": 4.13,
+          "text": "Welcome to The Build Log at georgefifth.xyz."
+        },
+        {
+          "start": 4,
+          "end": 14.4,
+          "text": "Instead of a static resume, this interactive RPG save file chronicles 37 hackathon dungeons, 17 shipped builds, and what I learned along the way."
+        }
+      ]
+    },
+    {
+      "scene_id": "problem",
+      "kicker": "WHY THIS PORTFOLIO EXISTS",
+      "title": "Replacing Dead Link Dumps With Audited Quest Logs",
+      "subtitle": "Most hackathon portfolios hide broken demos; The Build Log turns every sprint into verifiable telemetry.",
+      "duration": 13.74,
+      "narration": "Typical hackathon portfolios are graveyards of dead links. 'The Build Log' replaces them with a 13-region World Map, where every castle opens a playable demo and verified source code.",
+      "visual_type": "problem_flow",
+      "fact_ids": [
+        "fact_honest_audit"
+      ],
+      "diagram": {
+        "nodes": [
+          {
+            "id": "dead_dump",
+            "label": "Typical Portfolio",
+            "sublabel": "Static README & dead cloud links",
+            "category": "bottleneck",
+            "metric": "0% Playable"
+          },
+          {
+            "id": "world_map",
+            "label": "13-Region World Map",
+            "sublabel": "37 chronological quest castles",
+            "category": "input",
+            "metric": "37 Stops"
+          },
+          {
+            "id": "battle_log",
+            "label": "Playable Battle Logs",
+            "sublabel": "1-click browser demos & Inventory tags",
+            "category": "core",
+            "metric": "17 Builds"
+          },
+          {
+            "id": "save_evidence",
+            "label": "Audited Loot & EXP",
+            "sublabel": "Verified Devpost & GitHub evidence",
+            "category": "output",
+            "metric": "100% Audited"
+          }
+        ],
+        "edges": [
+          {
+            "from": "dead_dump",
+            "to": "world_map",
+            "label": "REPLACED BY",
+            "status": "bottleneck"
+          },
+          {
+            "from": "world_map",
+            "to": "battle_log",
+            "label": "INSPECT CASTLE",
+            "status": "optimized"
+          },
+          {
+            "from": "battle_log",
+            "to": "save_evidence",
+            "label": "VERIFIED LOOT",
+            "status": "optimized"
+          }
+        ]
+      },
+      "animations": [
+        {
+          "type": "highlight",
+          "target": "world_map",
+          "text": "13-Region Interactive World Map",
+          "start": 1.43,
+          "duration": 5.38
+        },
+        {
+          "type": "highlight",
+          "target": "battle_log",
+          "text": "17 Playable Shipped Builds",
+          "start": 6.93,
+          "duration": 5.73
+        }
+      ],
+      "footer": "SOURCE REVIEW: 2 OCT 2026 · EVERY BUILD LINKED TO DEVPOST & GITHUB",
+      "audio_file": "audio/georgefifth_problem.mp3",
+      "captions": [
+        {
+          "start": 0.1,
+          "end": 4.35,
+          "text": "Typical hackathon portfolios are graveyards of dead links."
+        },
+        {
+          "start": 4.22,
+          "end": 12.26,
+          "text": "The Build Log replaces them with a 13-region World Map, where every castle opens a playable demo and verified source code."
+        }
+      ]
+    },
+    {
+      "scene_id": "exploded_stack",
+      "kicker": "TECHNICAL DNA ACROSS 17 BUILDS",
+      "title": "Four-Layer Engineering Stack Inside the Dungeon",
+      "subtitle": "From zero-install browser games to on-device Whisper & YAMNet inference",
+      "duration": 17.08,
+      "narration": "Across all 17 builds, four core engineering layers repeat: 'zero-install' browser interfaces like GitQuest, deterministic rule engines like PhishLens, 100% on-device AI in Auris and Svara, and forensic vaults in Mayday.",
+      "visual_type": "exploded_view",
+      "fact_ids": [
+        "fact_four_layer_builds"
+      ],
+      "exploded_parts": [
+        {
+          "id": "layer_ui",
+          "name": "Playable Zero-Install Browser UI",
+          "spec": "GITQUEST · HERWAY · BELI",
+          "role": "Live SVG commit graphs, safety heatmaps & shopping receipt chips in 5 seconds",
+          "layer": -1.6
+        },
+        {
+          "id": "layer_rules",
+          "name": "Deterministic Verification Core",
+          "spec": "PHISHLENS · DOSEWISE · DEMANDRADAR",
+          "role": "Homoglyph radar, curated drug-interaction tables & false-saturation diffs",
+          "layer": -0.5
+        },
+        {
+          "id": "layer_edge_ai",
+          "name": "On-Device Edge AI Inference",
+          "spec": "AURIS (YAMNET) · SVARA (WHISPER) · RECO",
+          "role": "100% local audio & health inference on a $100 phone with zero cloud leakage",
+          "layer": 0.6
+        },
+        {
+          "id": "layer_vault",
+          "name": "Forensic Tape & Smart Vaults",
+          "spec": "MAYDAY (SQLITE) · ETHERNAL (KECCAK256)",
+          "role": "Portable AI agent flight recorder & non-custodial on-chain inheritance switch",
+          "layer": 1.7
+        }
+      ],
+      "animations": [
+        {
+          "type": "explode",
+          "target": "assembly",
+          "start": 0.47,
+          "duration": 15.9
+        },
+        {
+          "type": "highlight",
+          "target": "layer_ui",
+          "text": "GitQuest & Beli: Instant Browser Playability",
+          "start": 1.41,
+          "duration": 4.48
+        },
+        {
+          "type": "highlight",
+          "target": "layer_rules",
+          "text": "PhishLens & DoseWise: Explainable Rules",
+          "start": 6.13,
+          "duration": 4.71
+        },
+        {
+          "type": "label",
+          "target": "layer_edge_ai",
+          "text": "Auris & Svara: 100% On-Device Edge AI",
+          "start": 11.07,
+          "duration": 4.95
+        }
+      ],
+      "footer": "LOCAL-FIRST · EXPLAINABLE · ZERO CLOUD TRACKING",
+      "audio_file": "audio/georgefifth_exploded_stack.mp3",
+      "captions": [
+        {
+          "start": 0.1,
+          "end": 15.61,
+          "text": "Across all 17 builds, four core engineering layers repeat: 'zero-install' browser interfaces like GitQuest, deterministic rule engines like PhishLens, 100% on-device AI in Auris and Svara, and forensic vaults in Mayday."
+        }
+      ]
+    },
+    {
+      "scene_id": "live_dungeon",
+      "kicker": "LIVE SITE WALKTHROUGH · GEORGEFIFTH.XYZ",
+      "title": "Navigating the World Map & Battle Logs",
+      "subtitle": "Real capture of georgefifth.xyz: region selector, Auris victory card, PhishLens, GitQuest & Beli",
+      "duration": 15.09,
+      "narration": "On the live site, visitors step through 13 map regions and inspect detailed battle logs. That includes 'Auris', which won at UPAI-Hackdays, alongside 'PhishLens', 'GitQuest', and 'Beli'.",
+      "visual_type": "real_footage_with_annotations",
+      "fact_ids": [
+        "fact_savefile_stats",
+        "fact_four_layer_builds"
+      ],
+      "assets": [
+        "footage/georgefifth_live.mp4",
+        "images/gf_world_map.png"
+      ],
+      "animations": [
+        {
+          "type": "highlight",
+          "target": "WORLD MAP · 13 REGIONS",
+          "text": "Interactive Pixel World Map",
+          "subtext": "Click any castle across 37 chronological stops",
+          "start": 0.6,
+          "duration": 4.43,
+          "x": 50,
+          "y": 54,
+          "w": 46,
+          "h": 44
+        },
+        {
+          "type": "highlight",
+          "target": "LV.7 VICTORY · AURIS",
+          "text": "UPAI-Hackdays Victory: Auris",
+          "subtext": "On-device YAMNet sound awareness for Deaf users",
+          "start": 5.23,
+          "duration": 4.63,
+          "x": 50,
+          "y": 48,
+          "w": 44,
+          "h": 42
+        },
+        {
+          "type": "label",
+          "target": "SHIPPED BUILDS · LV.11–LV.29",
+          "text": "PhishLens, GitQuest & Beli",
+          "subtext": "Every battle card ships with DEMO, REPO & DEVPOST",
+          "start": 10.06,
+          "duration": 4.43,
+          "x": 50,
+          "y": 52,
+          "w": 44,
+          "h": 40
+        }
+      ],
+      "footer": "LIVE CAPTURE FROM HTTPS://GEORGEFIFTH.XYZ",
+      "audio_file": "audio/georgefifth_live_dungeon.mp3",
+      "captions": [
+        {
+          "start": 0.1,
+          "end": 6.39,
+          "text": "On the live site, visitors step through 13 map regions and inspect detailed battle logs."
+        },
+        {
+          "start": 6.26,
+          "end": 13.57,
+          "text": "That includes Auris, which won at UPAI-Hackdays, alongside PhishLens, GitQuest, and Beli."
+        }
+      ]
+    },
+    {
+      "scene_id": "validation",
+      "kicker": "SAVE-FILE AUDIT & TRANSPARENCY",
+      "title": "Verified Campaign Telemetry vs Honest Boundaries",
+      "subtitle": "Zero inflated numbers — registered-only stops and unconfirmed verdicts are explicitly labeled.",
+      "duration": 14.2,
+      "narration": "Every number on the save file is audited. Seventeen functional builds ship with 100% repo traceability, while registered-only events and pending verdicts are transparently labeled.",
+      "visual_type": "technical_validation",
+      "fact_ids": [
+        "fact_savefile_stats",
+        "fact_honest_audit"
+      ],
+      "metrics": [
+        {
+          "id": "shipped_builds",
+          "label": "Shipped Functional Hackathon Builds",
+          "value": 17,
+          "unit": " builds",
+          "baseline": 16,
+          "status": "verified",
+          "note": "ReCo, SvaraTB, Auris (x2), PhishLens, Unfog, DoseWise, HerWay, Ethernal, UpahKit, Svara, Don't Take the Bait, GitQuest, Mayday, HeatCommons, Beli, DemandRadar"
+        },
+        {
+          "id": "audit_coverage",
+          "label": "Devpost & GitHub Evidence Traceability",
+          "value": 100,
+          "unit": "%",
+          "baseline": 100,
+          "status": "verified",
+          "note": "Checked 2026-10-02 with direct DEMO, REPO, and DEVPOST links on every shipped battle log"
+        }
+      ],
+      "limitations": [
+        "20 of 37 quest stops are REGISTERED / UPCOMING with 'No public submitted build recorded'",
+        "7 submitted builds are currently marked 'AWAITING VERDICT' pending judge results",
+        "QUEST PROGRESS 0% bar is explicitly documented as a status metaphor, not work completion"
+      ],
+      "footer": "FACT-VALIDATED AGAINST PROJECT/GEORGEFIFTH-FACTS.JSON",
+      "audio_file": "audio/georgefifth_validation.mp3",
+      "captions": [
+        {
+          "start": 0.1,
+          "end": 3.32,
+          "text": "Every number on the save file is audited."
+        },
+        {
+          "start": 3.19,
+          "end": 12.64,
+          "text": "Seventeen functional builds ship with 100% repo traceability, while registered-only events and pending verdicts are transparently labeled."
+        }
+      ]
+    },
+    {
+      "scene_id": "roadmap",
+      "kicker": "THE JOURNEY CONTINUES",
+      "title": "Campaign Progression & Next Boss Rush",
+      "subtitle": "From 17 shipped builds toward the 2027 dungeons and The Demon King of Procrastination",
+      "duration": 14.49,
+      "narration": "With 16 battles cleared and 7 builds awaiting verdict, the campaign now marches toward the 2027 season and the Final Boss. Explore the full save file at georgefifth.xyz.",
+      "visual_type": "development_roadmap",
+      "fact_ids": [
+        "fact_savefile_stats"
+      ],
+      "milestones": [
+        {
+          "phase": "ACT I · CLEARED",
+          "title": "16 Battles & 17 Shipped Builds",
+          "date": "JUL–OCT 2026",
+          "status": "completed",
+          "deliverables": [
+            "UPAI-Hackdays Victory with Auris",
+            "PhishLens, DoseWise, GitQuest & Mayday shipped",
+            "Ver.3.0 RPG Save-File live at georgefifth.xyz"
+          ]
+        },
+        {
+          "phase": "ACT II · ACTIVE",
+          "title": "7 Verdicts & Late-2026 Dungeons",
+          "date": "OCT–DEC 2026",
+          "status": "current",
+          "deliverables": [
+            "Awaiting verdicts: ReCo, Unfog, HerWay, Ethernal, Svara, Beli",
+            "Upcoming stops: Gator Hack V, LaunchHacks V, Arbiter Hacks V1"
+          ]
+        },
+        {
+          "phase": "ACT III · BOSS RUSH",
+          "title": "2027 Season & The Final Boss",
+          "date": "JAN–FEB 2027",
+          "status": "planned",
+          "deliverables": [
+            "InnovArt 2027, Syntax Summit & HackTitan",
+            "Final Boss: The Demon King of Procrastination (??? / ???)"
+          ]
+        }
+      ],
+      "footer": "PLAY THE SAVE FILE AT HTTPS://GEORGEFIFTH.XYZ",
+      "audio_file": "audio/georgefifth_roadmap.mp3",
+      "captions": [
+        {
+          "start": 0.1,
+          "end": 8.87,
+          "text": "With 16 battles cleared and 7 builds awaiting verdict, the campaign now marches toward the 2027 season and the Final Boss."
+        },
+        {
+          "start": 8.74,
+          "end": 12.96,
+          "text": "Explore the full save file at georgefifth.xyz."
+        }
+      ]
+    }
+  ]
+}

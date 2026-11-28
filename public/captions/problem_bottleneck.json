@@ -1,0 +1,7 @@
+[
+  {
+    "start": 0.05,
+    "end": 10.45,
+    "text": "Existing digitizers fail from broken LFS weights or 'shadow hijacking', where column argmax drops to 3.47dB SNR on faded scans."
+  }
+]

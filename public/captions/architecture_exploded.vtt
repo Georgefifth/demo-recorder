@@ -1,0 +1,4 @@
+1
+00:00:00,050 --> 00:00:09,502
+Our four-layer Deterministic AST Engine binds variables, gates destructive commands, scrubs secrets, and compiles shift handoffs.
+

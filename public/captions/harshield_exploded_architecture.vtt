@@ -1,0 +1,4 @@
+1
+00:00:00,050 --> 00:00:08,813
+Our four-layer AST Engine unwraps nested JSON, Form bodies, and presigned URLs while preserving token lineage.
+

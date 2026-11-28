@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720">
+  <rect x="0" y="0" width="1200" height="720" fill="#0D1117"/>
+  <g transform="translate(80, 60)">
+    <!-- Layer 1 -->
+    <rect x="120" y="20" width="800" height="110" rx="8" fill="#151B23" stroke="#F59E0B" stroke-width="2.5"/>
+    <text x="150" y="55" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#F59E0B">LAYER 01 // HYBRID MARKDOWN &amp; VARIABLE AST PARSER</text>
+    <text x="150" y="85" font-family="IBM Plex Sans, sans-serif" font-size="18" font-weight="600" fill="#F0F4F8">Parses ## / ### hierarchies, auto-closes broken fences &amp; binds {{var}}, ${VAR}, &lt;VAR&gt;</text>
+
+    <!-- Layer 2 -->
+    <rect x="120" y="165" width="800" height="110" rx="8" fill="#151B23" stroke="#EF4444" stroke-width="2.5"/>
+    <text x="150" y="200" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#EF4444">LAYER 02 // DESTRUCTIVE COMMAND SAFETY INTERLOCK</text>
+    <text x="150" y="230" font-family="IBM Plex Sans, sans-serif" font-size="18" font-weight="600" fill="#F0F4F8">Gates rm -rf, kubectl drain --force, FLUSHALL &amp; DROP while ignoring # comments</text>
+
+    <!-- Layer 3 -->
+    <rect x="120" y="310" width="800" height="110" rx="8" fill="#151B23" stroke="#10B981" stroke-width="2.5"/>
+    <text x="150" y="345" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#10B981">LAYER 03 // ZERO-LEAK CREDENTIAL &amp; PII REDACTOR</text>
+    <text x="150" y="375" font-family="IBM Plex Sans, sans-serif" font-size="18" font-weight="600" fill="#F0F4F8">Scrubs DB passwords, AWS AKIA keys, GitHub PATs, JWTs, sk- keys &amp; PEM blocks</text>
+
+    <!-- Layer 4 -->
+    <rect x="120" y="455" width="800" height="110" rx="8" fill="#151B23" stroke="#38BDF8" stroke-width="2.5"/>
+    <text x="150" y="490" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#38BDF8">LAYER 04 // DETERMINISTIC SHIFT-HANDOFF &amp; URL HASH COMPILER</text>
+    <text x="150" y="520" font-family="IBM Plex Sans, sans-serif" font-size="18" font-weight="600" fill="#F0F4F8">Emits Slack/GitHub Markdown, Portable JSON &amp; #handoff= link with SHA-256 digest</text>
+  </g>
+</svg>

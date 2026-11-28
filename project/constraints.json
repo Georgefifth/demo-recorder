@@ -1,0 +1,13 @@
+{
+  "max_words_per_title": 10,
+  "max_words_per_callout": 12,
+  "max_bullets_per_scene": 4,
+  "max_narration_words_per_sec": 3.4,
+  "forbid_unverified_claims": true,
+  "forbid_ai_generated_prototype_evidence": true,
+  "resolution": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  }
+}

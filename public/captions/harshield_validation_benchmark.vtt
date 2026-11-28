@@ -1,0 +1,4 @@
+1
+00:00:00,050 --> 00:00:13,214
+Across 12 real-world mitmproxy and Polly.JS traces, HARshield achieved 100.0% recall in 78.4ms with zero false positives.
+

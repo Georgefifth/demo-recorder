@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" width="800" height="540">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B1626"/>
+      <stop offset="100%" stop-color="#050911"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#5EEAD4"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="540" rx="16" fill="url(#bg)" stroke="#1E293B" stroke-width="2"/>
+  <g stroke="rgba(148,163,184,0.08)" stroke-width="1">
+    <line x1="0" y1="90" x2="800" y2="90"/><line x1="0" y1="180" x2="800" y2="180"/>
+    <line x1="0" y1="270" x2="800" y2="270"/><line x1="0" y1="360" x2="800" y2="360"/>
+    <line x1="0" y1="450" x2="800" y2="450"/>
+    <line x1="160" y1="0" x2="160" y2="540"/><line x1="320" y1="0" x2="320" y2="540"/>
+    <line x1="480" y1="0" x2="480" y2="540"/><line x1="640" y1="0" x2="640" y2="540"/>
+  </g>
+  <!-- Main CNC Housing -->
+  <rect x="210" y="95" width="380" height="330" rx="18" fill="#0F1D32" stroke="#38BDF8" stroke-width="3"/>
+  <rect x="245" y="130" width="310" height="190" rx="10" fill="#091220" stroke="#5EEAD4" stroke-width="2"/>
+  <!-- Coaxial Optical Aperture -->
+  <circle cx="400" cy="225" r="68" fill="#050B14" stroke="#38BDF8" stroke-width="3"/>
+  <circle cx="400" cy="225" r="42" fill="rgba(56,189,248,0.16)" stroke="#5EEAD4" stroke-width="2" stroke-dasharray="8 5"/>
+  <circle cx="400" cy="225" r="12" fill="#38BDF8"/>
+  <!-- Piezo Flexure Stage Bars -->
+  <rect x="260" y="345" width="280" height="44" rx="6" fill="#132540" stroke="#38BDF8" stroke-width="2"/>
+  <line x1="285" y1="367" x2="515" y2="367" stroke="#5EEAD4" stroke-width="3" stroke-dasharray="12 6"/>
+  <!-- Kinematic Base -->
+  <rect x="170" y="425" width="460" height="36" rx="6" fill="#1E293B" stroke="#64748B" stroke-width="2"/>
+  <!-- Dimension Callouts -->
+  <text x="400" y="55" text-anchor="middle" fill="#38BDF8" font-family="monospace" font-size="15" font-weight="bold">AEROPULSE REV-B · ORTHOGRAPHIC FRONT CAD</text>
+  <text x="400" y="495" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="13">6061-T6 HOUSING · CORTEX-M7/FPGA · 420Hz PIEZO FLEXURE</text>
+</svg>

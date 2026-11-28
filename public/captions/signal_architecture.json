@@ -1,0 +1,7 @@
+[
+  {
+    "start": 0.05,
+    "end": 9.35,
+    "text": "TraceGate combines 'spectral grid deskewing', shadow normalization, and a Huber 'Viterbi tracker' with parabolic P-QRS-T fiducial delineation."
+  }
+]

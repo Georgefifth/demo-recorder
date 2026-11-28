@@ -1,0 +1,48 @@
+{
+  "project_name": "THE BUILD LOG · georgefifth.xyz",
+  "last_updated": "2026-11-06",
+  "facts": [
+    {
+      "fact_id": "fact_savefile_stats",
+      "claim": "Save file tracks 37 quest stops across 13 regions, with 17 shipped builds, 16 battles, 1 victory (Auris), and 7 builds awaiting verdict",
+      "status": "verified",
+      "evidence": [
+        "public/images/gf_hero_card.png",
+        "public/images/gf_world_map.png"
+      ],
+      "allowed_in_video": true
+    },
+    {
+      "fact_id": "fact_four_layer_builds",
+      "claim": "The 17 builds span on-device edge AI (Auris, Svara, ReCo), deterministic rules (PhishLens, DoseWise, DemandRadar), playable browser UIs (GitQuest, HerWay, Beli), and forensic/vault persistence (Mayday, Ethernal)",
+      "status": "verified",
+      "evidence": [
+        "public/footage/georgefifth_live.mp4",
+        "public/images/gf_auris_victory.png"
+      ],
+      "allowed_in_video": true
+    },
+    {
+      "fact_id": "fact_honest_audit",
+      "claim": "Every quest stop is audited as of 2 Oct 2026, explicitly distinguishing shipped builds from registered-only stops",
+      "status": "verified",
+      "evidence": [
+        "public/images/gf_world_map.png",
+        "public/footage/georgefifth_live.mp4"
+      ],
+      "allowed_in_video": true
+    },
+    {
+      "fact_id": "fact_unverified_final_boss",
+      "claim": "The Demon King of Procrastination has been defeated and all 37 quest stops have completed builds",
+      "status": "unverified",
+      "evidence": [],
+      "allowed_in_video": false,
+      "forbidden_phrases": [
+        "demon king of procrastination is defeated",
+        "all 37 quest stops have completed builds",
+        "won all 37 hackathons"
+      ]
+    }
+  ]
+}

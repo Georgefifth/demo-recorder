@@ -1,0 +1,49 @@
+{
+  "project_name": "AeroPulse Micro-Actuator",
+  "last_updated": "2026-11-06",
+  "facts": [
+    {
+      "fact_id": "fact_closed_loop_latency",
+      "claim": "Deterministic Compute Core executes closed-loop optical sensor fusion in 1.8ms",
+      "status": "verified",
+      "evidence": [
+        "project/brief.md#verified-prototype-status",
+        "public/images/prototype_front.svg"
+      ],
+      "allowed_in_video": true
+    },
+    {
+      "fact_id": "fact_exploded_assembly",
+      "claim": "Four-layer modular assembly: Optical Sensor Shroud, Deterministic Compute Core, Piezo Flexure Stage, and Thermal Isolation Base",
+      "status": "verified",
+      "evidence": [
+        "project/brief.md#verified-prototype-status",
+        "public/models/assembly_schematic.svg"
+      ],
+      "allowed_in_video": true
+    },
+    {
+      "fact_id": "fact_bench_repeatability",
+      "claim": "Benchtop prototype achieves 99.4% positional repeatability at 420Hz actuation frequency",
+      "status": "verified",
+      "evidence": [
+        "project/brief.md#verified-prototype-status",
+        "public/footage/prototype_demo.mp4"
+      ],
+      "allowed_in_video": true
+    },
+    {
+      "fact_id": "fact_unverified_autonomy",
+      "claim": "The prototype supports automated operation",
+      "status": "unverified",
+      "evidence": [],
+      "allowed_in_video": false,
+      "forbidden_phrases": [
+        "supports automated operation",
+        "fully autonomous operation",
+        "unattended automated operation",
+        "autoclave certified"
+      ]
+    }
+  ]
+}

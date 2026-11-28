@@ -1,0 +1,7 @@
+[
+  {
+    "start": 0.1,
+    "end": 13.35,
+    "text": "Across 12 real-world 'mitmproxy' and 'Polly.JS' traces, HARshield achieved 100.0% recall in 78.4ms with zero false positives."
+  }
+]

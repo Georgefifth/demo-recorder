@@ -1,0 +1,50 @@
+[
+  {
+    "scene_id": "opening",
+    "start": 0.05,
+    "end": 6.93,
+    "text": "Small food exporters across Asia Pacific face costly port holds when labels break destination rules."
+  },
+  {
+    "scene_id": "opening",
+    "start": 6.85,
+    "end": 13.35,
+    "text": "PackPort turns a detained label into a 100% Cleared export over-sticker in seconds."
+  },
+  {
+    "scene_id": "problem",
+    "start": 14.97,
+    "end": 25.03,
+    "text": "An Indonesian sambal jar using local terms like 'belacan' and 'kemiri', plus an immunity claim, hits a '16%' customs hold at Singapore port."
+  },
+  {
+    "scene_id": "architecture_3d",
+    "start": 26.65,
+    "end": 36.0,
+    "text": "Our four-layer architecture pairs a 'deterministic statutory engine' with a 'Google Gemini' 3-agent inspector to generate print-ready vector stickers."
+  },
+  {
+    "scene_id": "live_audit",
+    "start": 37.63,
+    "end": 48.6,
+    "text": "On the live workbench, exporters switch across '3 samples' covering Australia, Japan, and Singapore, then inspect the redlined proof and '7 statutory findings'."
+  },
+  {
+    "scene_id": "live_remediation",
+    "start": 51.63,
+    "end": 62.14,
+    "text": "Clicking 'Apply All Regulatory Fixes' flips the stamp to '100% Cleared for Export', bolding allergens in English and exporting the die-cut SVG sticker."
+  },
+  {
+    "scene_id": "validation",
+    "start": 65.63,
+    "end": 75.9,
+    "text": "PackPort is verified by '7 tests' and '5 cases' across real APAC labels, while wet-lab chemical testing and customs EDI filing remain out of scope."
+  },
+  {
+    "scene_id": "closing",
+    "start": 77.53,
+    "end": 83.76,
+    "text": "PackPort: clear your next APAC food export label in seconds, before your shipment leaves port."
+  }
+]

@@ -1,0 +1,4 @@
+1
+00:00:00,050 --> 00:00:09,274
+TraceGate combines spectral grid deskewing, shadow normalization, and a Huber Viterbi tracker with parabolic P-QRS-T fiducial delineation.
+

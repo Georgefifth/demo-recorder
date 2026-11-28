@@ -1,31 +1,46 @@
-# REFERENCES — where to look for style
+# REFERENCES — visual swatches, layouts & slide templates
 
-Canonical deck/presentation references a model can browse (webfetch) or that
-a user can drop into this folder as images (model: use `read` on the image
-file to actually see it).
+Always inspect these visual assets with `read` before authoring a demo video so
+your output has a distinct, intentional visual identity.
 
-## Preset swatches (self-generated)
+## 1. Preset Swatches (`references/presets/*.png`)
 
-`references/presets/*.png` — rendered by `node tools/swatches.js`.
-Look at these before choosing `card.preset`. Regenerate after editing
-themes.js or card.html.
+Rendered by `node tools/swatches.js`. Each preset pairs a distinct color
+palette with real Google Fonts (`Fraunces`, `Space Grotesk`, `Plus Jakarta Sans`,
+`JetBrains Mono`, `Syne`, `Cormorant Garamond`) and surface treatments:
 
-## Classic decks (structure > decoration)
+- `references/presets/dark-premium.png` — deep navy + neon teal
+- `references/presets/terminal.png` — CRT phosphor green + scanlines
+- `references/presets/editorial.png` — warm cream paper + literary serif
+- `references/presets/swiss.png` — crisp white architectural grid + orange accent
+- `references/presets/playful.png` — warm cream + expressive display type
+- `references/presets/neo-brutal.png` — dotted stone + hard black borders & offset shadow
+- `references/presets/luxury.png` — deep plum + champagne gold serif
 
-- Airbnb seed deck — problem→solution mirror; ~10 slides, no fluff
-- Buffer seed deck — traction-first, real numbers, transparency
-- Front Series A — 7/20 slides are metrics; the "proof block"
-- CB Insights "29 unicorn decks" roundup — browseable gallery
+## 2. Structural Card Layouts (`references/layouts/*.png`)
 
-Structure rules these share: problem first, traction before features,
-one idea per slide, action titles, bottom-up numbers.
+Built into `card.html` via `card.layout`:
 
-## Visual galleries
+- `references/layouts/hero.png` — `layout: "hero"`
+- `references/layouts/split.png` — `layout: "split"`
+- `references/layouts/compare.png` — `layout: "compare"`
+- `references/layouts/metrics.png` — `layout: "metrics"`
+- `references/layouts/steps.png` — `layout: "steps"`
+- `references/layouts/terminal.png` — `layout: "terminal"`
 
-- Behance "presentation design" tag — real agency decks, current trends
-- awwwards/Red Dot presentation cases — what's winning awards this year
+## 3. Ready-to-Use HTML Slide Templates (`references/templates/`)
 
-## Using a user-supplied reference image
+When authoring custom `slides.html` decks (or loading live HTML slides via
+`card: { html: "...", slide: "#id" }`), study and adapt these 4 reference decks
+instead of defaulting to dark-slate + emerald:
+
+- `references/templates/editorial-clinical.html` (`editorial-clinical.png`)
+- `references/templates/swiss-grid.html` (`swiss-grid.png`)
+- `references/templates/neo-brutal-pitch.html` (`neo-brutal-pitch.png`)
+- `references/templates/cyber-terminal.html` (`cyber-terminal.png`)
+- `references/templates/scene-arcs.js` — 4 narrative arc patterns (`coldOpen`, `editorialProof`, `startupPitch`, `devSecurity`)
+
+## 4. Using a user-supplied reference image
 
 If the user drops a PNG/JPG here (e.g. `references/brand-slide.png`):
 

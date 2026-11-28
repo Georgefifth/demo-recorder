@@ -1,283 +1,148 @@
-# demo-recorder — scene spec → narrated, captioned mp4
+# demo-recorder — Code-Driven Technical Presentation Video Engine
 
-You **author `scenes.js`**. The pipeline turns it into a narrated, captioned,
-1080p demo video. You never drive the browser or ffmpeg directly.
+`/home/yap/tools/demo-recorder` is a **Remotion + React SVG + Playwright + GPT-SoVITS/edge-tts + FFmpeg** video production pipeline designed for Coding Agents building hackathon and engineering competition videos.
 
-## Pipeline (what happens to your file — read-only context)
+## Why This Architecture Exists (No More Static "小作文" Slides)
 
+1. **Data-Driven `storyboard.json` + `project/facts.json`**:
+   - Never hardcode walls of text into one-off slides.
+   - Author `project/facts.json` first (every claim requires evidence; `allowed_in_video: false` or `status: "unverified"` claims are blocked by `scripts/validate-facts.ts`).
+   - Author `planning/storyboard.json` to drive Remotion scenes (`opening_title`, `problem_flow`, `exploded_view`, `engineering_concept`, `real_footage_with_annotations`, `technical_validation`, `development_roadmap`, `closing_summary`) and timed animations (`highlight`, `label`, `explode`, `zoom` with `start` and `duration` in seconds).
+2. **Frame-Accurate Remotion Components (`src/scenes/` & `src/components/`)**:
+   - `<ExplodedView />`: Separates multi-layer hardware/software assemblies with `spring()` physics and highlights individual layers on cue.
+   - `<TechnicalDiagram />`: Programmatic SVG architecture & bottleneck diagrams with animated signal packets and timed node callouts.
+   - `<PrototypeScene />` + `<Callout />`: Plays real prototype video (`footage/*.mp4`) or live Playwright web app captures with timed HUD bounding reticles, SVG leader arrows, zoom lenses, and right-hand step trackers.
+   - `<DataChart />` & `<Timeline />`: Empirical benchmark bars with baseline markers, explicit scope limitation cards, and milestone timelines.
+3. **Hybrid Support (Remotion Storyboard + Playwright Live Web Capture)**:
+   - Any scene in `storyboard.json` can include `live_capture: { url, session, actions }`. `record-demo.js` automatically captures the live web UI via headless Playwright (`lib/capture.js`), converts focus coordinates into timed HUD annotations, and composites the result inside Remotion's `<PrototypeScene />`!
+   - Legacy `scenes.js` files remain 100% supported (`node record-demo.js scenes.js` or `node record-demo.js scenes.js --engine=remotion`).
+
+---
+
+## 8-Stage Agent Production Workflow
+
+| Stage | Task | Output File |
+| :--- | :--- | :--- |
+| **1. Ingestion** | Extract verified metrics, components & unverified scope limits from repo | `project/facts.json`, `project/brief.md` |
+| **2. Script** | Write concise explanatory narration (`'single quotes'` around key terms) | `planning/script.md` |
+| **3. Storyboard** | Define scenes, `visual_type`, assets, and timed `animations[]` | `planning/storyboard.json` |
+| **4. Asset** | Prepare SVG schematics, real photos, or live Playwright captures | `public/images/`, `public/footage/`, `public/models/` |
+| **5. Animation** | Configure `exploded_parts`, `diagram`, `metrics`, `milestones`, `animations` | `planning/storyboard.json` / `src/scenes/` |
+| **6. Voice** | Generate per-scene audio (GPT-SoVITS v2ProPlus or `edge-tts`) & captions | `public/audio/`, `public/captions/` |
+| **7. Render** | Render scene previews (`--scene=ID`) and full 1080p30 MP4 | `output/preview/`, `output/final/` |
+| **8. QA** | Run `npm run validate` + extract PNG frames with `ffmpeg` & inspect via `read` | `output/qa_report.md` |
+
+---
+
+## Storyboard JSON Schema (`planning/storyboard.json`)
+
+```json
+{
+  "project_name": "AeroPulse Micro-Actuator",
+  "preset": "dark-premium",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "bgm": "cyber-pulse",
+  "scenes": [
+    {
+      "scene_id": "exploded_view",
+      "kicker": "MECHANICAL & DSP ARCHITECTURE",
+      "title": "Four-Layer Exploded Assembly",
+      "subtitle": "Coaxial sensor shroud, deterministic FPGA compute core, and piezo stage",
+      "duration": 5.2,
+      "narration": "Our 'Main Assembly' FPGA links coaxial optics to a 420Hz piezo stage.",
+      "visual_type": "exploded_view",
+      "fact_ids": ["fact_exploded_assembly", "fact_closed_loop_latency"],
+      "assets": ["models/assembly_schematic.svg"],
+      "exploded_parts": [
+        {
+          "id": "optical_shroud",
+          "name": "Optical Sensor Shroud",
+          "spec": "CNC 6061-T6 · COAXIAL PORT",
+          "role": "Shields photodiode array from ambient thermal drift",
+          "layer": -1.6
+        },
+        {
+          "id": "main_component",
+          "name": "Main Assembly · FPGA DSP Core",
+          "spec": "CORTEX-M7 + LATTICE FPGA",
+          "role": "Executes deterministic sensor fusion loop in 1.8ms",
+          "layer": -0.5
+        }
+      ],
+      "animations": [
+        { "type": "explode", "target": "assembly", "start": 0.2, "duration": 4.8 },
+        { "type": "highlight", "target": "main_component", "text": "1.8ms FPGA Controller", "start": 0.8, "duration": 2.1 }
+      ]
+    }
+  ]
+}
 ```
-scenes.js ──► capture (playwright) ──► out/raw/scene-XX.webm + timestamps.json
-          ──► post ──► edge-tts per scene → freeze-pad clips to VO length
-                    → captions.ass → ffmpeg concat → out/demo.mp4
-```
 
-- Each scene = one clip. `vo` text becomes the voiceover AND the caption
-  (override with `caption`). If VO is longer than the clip, the last frame is
-  freeze-held to fit — the video never desyncs.
-- Card scenes render `card.html` (title card) for `duration` seconds.
+### Supported `visual_type` Values
+- `"opening_title"` → `<OpeningScene />` (Hero schematic/photo + core objective + spec badges + timed callout)
+- `"problem_flow"` → `<ProblemScene />` (Animated node/edge workflow diagram highlighting bottlenecks & latency spikes)
+- `"exploded_view"` → `<ConceptScene />` (`<ExplodedView />` multi-layer isometric separation with leader lines & active layer focus)
+- `"engineering_concept"` → `<ConceptScene />` (`<TechnicalDiagram />` system architecture with animated packet flow)
+- `"real_footage_with_annotations"` → `<PrototypeScene />` (Video/photo viewport + timed HUD reticles, arrows, zoom & step sequence sidebar; supports `live_capture` via Playwright)
+- `"technical_validation"` → `<ValidationScene />` (`<DataChart />` animated empirical bars vs baseline + explicit scope limitation cards)
+- `"development_roadmap"` → `<RoadmapScene />` (`<Timeline />` completed/current/planned milestones & deliverables)
+- `"closing_summary"` → `<ConclusionScene />` (Verified baseline banner + 3–4 engineering value pillars)
 
-## Isolation — safe to run unattended
-
-- **Zero screen impact**: everything runs headless, including extensions
-  (pipeline auto-uses full chromium's `--headless=new` when `--extension` is
-  passed). The user's screen is never taken over; safe to run in the
-  background or on CI.
-- **No ambient audio**: capture records page frames only — no mic, no system
-  audio. All sound in the output comes from generated TTS.
-
-## Scene schema — the contract
-
-```ts
-type Scene = {
-  name: string;                    // required, for logs
-  url?: string;                    // page to open (exactly one of url|card)
-  card?: {
-    title?: string; sub?: string; foot?: string; kicker?: string;
-    image?: string;                                // local path OR https URL (downloaded+inlined)
-    figma?: { file: string; node: string; scale?: 1|2|3|4 };  // optional plugin
-    // style overrides — pick per project, don't default:
-    preset?: "dark-premium"|"terminal"|"editorial"|"swiss"|"playful"|"neo-brutal"|"luxury";
-    accent?: string; bg1?: string; bg2?: string; theme?: "light";
-  };
-  session?: string;                // share ONE browser page across consecutive
-                                   // scenes with the same name — state persists
-                                   // (logins, clicked-open panels, scroll pos).
-                                   // A card scene inside a session renders as an
-                                   // overlay ON that page — fades in/out, no reload.
-  duration?: number;               // card scenes only — seconds on screen (default 3)
-  actions?: Action[];              // url scenes only
-  vo?: string;                     // voiceover + caption text for this scene
-  caption?: string;                // caption override (vo still speaks)
-  voice?: string;                  // per-scene TTS voice override (edge-tts name)
-  pause?: number;                  // extra silent beat after the scene (seconds)
-};
-
-type Action =
-  | { type: "goto"; url: string }              // in-page navigation
-  | { type: "fill"; sel: string; text: string; typewrite?: boolean; delay?: number }
-  | { type: "type"; sel: string; text: string; delay?: number }   // real key events
-  | { type: "click"; sel: string }
-  | { type: "hover"; sel: string }
-  | { type: "wait"; ms: number }
-  | { type: "waitFor"; sel: string; timeout?: number }            // default 10s
-  | { type: "scrollIntoView"; sel: string }
-  | { type: "exec"; js: string }               // arbitrary page JS — last resort
-  | { type: "screenshot"; path: string };
-```
+---
 
 ## Commands
 
 ```bash
-node record-demo.js scenes.js --check        # validate + VO-budget warnings
-node record-demo.js scenes.js --dry          # capture only, inspect out/timestamps.json
-node record-demo.js scenes.js                # full run → out/demo.mp4
-node record-demo.js scenes.js --out=~/x/demo.mp4   # ~ expands; *.mp4 = filename
-node record-demo.js scenes.js --extension=path/to/ext --headed --voice=en-US-AndrewNeural
-node tools/frames.js slides.html             # HTML slide deck → PNGs for card.image
-node test/smoke.js                           # regression: sessions, overlays, captions
+# 1. Validate facts, assets, anti-"小作文" density, and audio sync
+npm run validate
+
+# 2. Render a single scene preview (fast check)
+./scripts/render.sh --scene=exploded_view
+
+# 3. Full render (Fact Validation -> Voice -> Captions -> Remotion 1080p30 MP4)
+npm run render
+
+# 5.Render any storyboard.json or scenes.js with sidechain-ducked BGM via record-demo.js
+node ~/tools/demo-recorder/record-demo.js planning/storyboard.json --bgm --out=output/final/presentation.mp4
+
+# 6. Legacy scenes.js (Playwright + FFmpeg) or scenes.js -> Remotion bridge
+node ~/tools/demo-recorder/record-demo.js demo/scenes.js --bgm --out=evidence/stage-4-demo/demo.mp4
+node ~/tools/demo-recorder/record-demo.js demo/scenes.js --engine=remotion --bgm --out=evidence/stage-4-demo/demo.mp4
+
+# 7. 3D, Math, Audio & Beat-Sync Extensions
+npm run blender -- --frames 45 --out public/footage/blender_exploded.mp4
+npm run manim -- --out public/footage/manim_formula.mp4
+npm run openverse -- --query "whoosh transition" --out public/audio/sfx_whoosh.mp3
+npm run beats -- --audio public/audio/opening.mp3 --out public/audio/beats.json
+npm run whisperx -- --audio public/audio/opening.mp3 --lang en --out public/captions/opening_words.json
 ```
 
-`--extension` loads an **unpacked** MV3 extension dir into Chromium.
-The pipeline auto-switches to the full chromium build (`--headless=new`),
-so extensions work **fully headless — no display needed, zero screen impact**.
-`--headed` is for live debugging only.
+---
 
-`--no-cursor` disables the synthetic cursor (on by default: a DOM-injected
-arrow flies to each target before click/fill, with a click ripple — needed
-because capture has no OS cursor).
+## Installed 20-Module Full Stack (技能 → 场景 → 动作 → 声音 → 完成)
 
-`--no-zoom` disables focus zoom (on by default for url scenes): every aim
-coordinate is logged to `timestamps.json`, and post.js animates a crop that
-zooms ~1.55× toward each clicked/filled element, holds ~1.3s, then eases
-out or pans to the next focus. This is the "attention directing" you see in
-good demo videos — it happens automatically, no action syntax needed.
-
-## Hard rules — the ways models break this
-
-1. **Validate before running**: `--check` is free. Fix every ✗.
-2. **`waitFor` before interacting** — never `click`/`fill` a selector that
-   might not exist yet. `page.goto` waits for DOM only, not your widget.
-3. **VO budget**: ~2.5 words/sec reads naturally. A scene's visible duration
-   should roughly match its VO — long VO = frozen frame staring at the viewer.
-   Total hackathon demos: 30–90s short-form is fine; up to ~4min if the video
-   also carries plan/architecture sections (see Script & structure below).
-4. **Captions are derived from `vo`** — write VO as clean, captionable prose.
-   Put punctuation in; it becomes subtitle phrasing. Long captions are
-   auto-chunked into ≤2-line cues (sentence-first, then word boundaries) —
-   a 3-line caption means the VO itself is too long; split the scene.
-5. **`typewrite: true`** on `fill` for visible typing (nicer on camera) — but
-   it slows the scene; use it only where typing is the point.
-6. **No surprise navigations** — stay on the URLs you were given or the user's
-   own project. Never browse to arbitrary third-party sites.
-7. **One idea per scene.** If a scene needs >4 actions, split it.
-   Splitting ACROSS a product's interactive flow? Use `session: "x"` on the
-   whole run — otherwise each url scene reloads the page and state is lost
-   (e.g. a "start" button that reveals the real UI). Session scenes must be
-   consecutive; the first one needs `url`, continuations may omit it.
-8. Card scenes: `kicker` defaults to "demo". Keep titles ≤ 5 words.
-
-## Worked example — scenes/phishlens.js
-
-A real scene file that produced a submitted hackathon demo video:
-
-```js
-// scenes/phishlens.js
-module.exports = [
-  { name: "title",
-    card: { title: "PhishLens", kicker: "TLN Cybersecurity Challenge 2026",
-            sub: "Private, explainable phishing detection — in your browser",
-            foot: "MIT · github.com/Georgefifth/phishlens" },
-    duration: 3,
-    vo: "PhishLens spots phishing links before you click — no cloud, no tracking." },
-  { name: "analyzer", url: "https://georgefifth.github.io/phishlens/",
-    actions: [
-      { type: "waitFor", sel: "#u" },
-      { type: "fill", sel: "#u", text: "http://paypa1-secure-login.tk/verify/account/update", typewrite: true },
-      { type: "click", sel: "#go" },
-      { type: "wait", ms: 2000 },
-      { type: "scrollIntoView", sel: "#out" },
-      { type: "wait", ms: 1500 },
-    ],
-    vo: "Paste a suspicious link and it explains exactly why — lookalike characters, free TLDs, credential bait." },
-  { name: "bait", url: "https://georgefifth.github.io/phishlens/web/demo/paypal-verify.html",
-    actions: [ { type: "wait", ms: 3000 } ],
-    vo: "Inside a real browser, the extension warns you before you type a password." },
-  { name: "endcard",
-    card: { title: "PhishLens", kicker: "local · explainable · free",
-            foot: "github.com/Georgefifth/phishlens — MIT" },
-    duration: 3,
-    vo: "Open source, MIT licensed. The link is below." },
-];
-```
-
-## Visual direction — choose deliberately (see DESIGN.md)
-
-Do NOT default every video to dark-teal "premium SaaS." Pick a visual
-language that fits the project BEFORE authoring. Presets live in
-`themes.js` — set `card.preset` or override with `accent`/`bg1`/`bg2`/`theme`.
-DESIGN.md has the full archetype table + color psychology + selection rules.
-
-Decision protocol: brief implies a register → pick, state it, move on.
-Ambiguous or brand-visible → ASK the user with 2–3 preset options first.
-One preset for the whole video — never blend.
-If you can view images: `read` `references/presets/*.png` swatches (or any
-reference image the user provides) before choosing — see DESIGN.md.
-
-## Recommended structure — deck beats × live beats
-
-The best demo videos **alternate designed slides and live action**:
-slides make the argument, live scenes prove it.
-
-```
-card (cover)  →  card (problem)  →  LIVE (product in use)
-→ card (how it works)  →  LIVE (the payoff moment)  →  card (CTA)
-```
-
-- **Presentation scenes** = `card`. Prefer **Figma-designed frames** for these:
-  the visual ceiling of a designed slide beats the HTML template. Design the
-  deck in Figma first (matching your chosen preset/archetype), then reference
-  frames via `card.figma` — or export PNGs once and use `card.image`
-  (the cover image is just another designed frame; same mechanism).
-- **Demo scenes** = `url` + `actions`. Keep these for moments that must be
-  *seen working* — typing, clicking, flipping, real output.
-- Don't make every scene a card (static slideshow reads lazy) or every scene
-  live (no narrative spine). Alternate.
-
-## Optional plugin: Figma cards
-
-Core pipeline has zero external deps. If a card should be a designed frame
-from Figma instead of the HTML template:
-
-```js
-{ name: "title", duration: 3,
-  card: { figma: { file: "5uARhJgnKzq2BnITnskraX", node: "1:2" } },
-  vo: "..." }
-```
-
-- Requires `FIGMA_TOKEN` env — Figma → Settings → Security → Personal access
-  tokens → generate with scope **File content: Read**. Persist via
-  `export FIGMA_TOKEN=figd_...` in your shell rc, or prefix the command.
-  Works fully headless (REST API — no Figma desktop needed).
-- **Authoring slides in Figma via `use_figma` (MCP)**: the remote server
-  (mcp.figma.com) needs `fileKey` as a **required** arg and an open editing
-  session of that file — on Linux that's `figma-linux` (snap) or a browser
-  tab logged into Figma with the file open. There is no official Linux
-  desktop app. A "Failed to connect to MCP server" error from `use_figma`
-  usually means the fileKey was missing or no client session has the file
-  open — not a network problem.
-- Frame exports are cached in `out/cards/` — re-runs don't re-download.
-- `node` is the frame's node ID (right-click frame → Copy link → `node-id=1%3A2` → `1:2`).
-- `card.image` takes a local path directly — skip Figma entirely if the PNG already exists.
-- Frames pulled this way should match the video's chosen visual direction
-  (DESIGN.md) — design them in the same file, same palette.
-
-## Script & structure — learned from studying winning demos
-
-**A demo video is the project's THINKING made visible, not a feature tour.**
-A video that only shows the product working reads as a walkthrough, not a
-pitch. Judges fund the reasoning: the problem, the insight, the plan, the
-scaling path. If your scenes.js is only url+actions, it's incomplete.
-
-**Write explanatory prose, not feature bullets.** Narrate *why*: "This
-prevents the model from optimizing away the places we actually care about"
-beats "Users can pin locations." Every on-screen action gets a reason.
-
-**Structure that works** (~3–4 min budget):
-
-1. **Hook** — problem/context montage or bold claim. A collage/photo/meme
-   frame (`card.image`) can be a warmer opener than clean typography.
-2. **Context slides** — 1–3 presentation beats establishing the problem and
-   the insight BEFORE the product appears.
-3. **Live demo** — the product doing the thing (use `session` to keep state
-   across slide interruptions).
-4. **How it's built** — architecture/stack with rationale ("local
-   persistence first, cloud sync in week 3"). Hand-drawn diagrams
-   (Excalidraw → PNG) read as authentic.
-5. **Plan** — concrete timeline/roadmap; judges fund plans.
-6. **Who + scale** — audience, before/after, expansion path.
-
-**Presentation scenes deserve designed assets**, not just text cards:
-
-- Prefer Figma/Stitch-designed frames (`card.figma` or exported PNGs via
-  `card.image`) over the plain HTML template for narrative slides.
-- **Caption safe area**: burned-in subtitles occupy the bottom ~180px of
-  1080p. Keep slide text/footers above that zone — a footer at the very
-  bottom WILL sit under the captions.
-- **Bring in topical imagery** — `card.image` accepts https URLs, so a
-  fitting photo/screenshot found on the web can sit inside a slide scene
-  directly. Design richer composites in Figma when a bare image isn't enough.
-- No real UI yet? Generate mockups in Google Stitch, polish in Figma,
-  pull frames into scenes — fake-UI walkthroughs are legitimate for
-  concept demos.
-
-### Stitch → Figma → pipeline (manual upstream, automated downstream)
-
-Stitch (stitch.withgoogle.com) has no API and needs a Google login — it is a
-*manual* design step. The pipeline only consumes its output:
-
-1. Stitch: prompt the screen/page → refine → **Copy to Figma** (built-in) or
-   export PNG.
-2. Figma: paste into your deck file, fix typography/spacing/palette to match
-   the video's visual direction.
-3. Export the frame (Figma → Export PNG, or keep in Figma and use
-   `card.figma` node IDs).
-4. `card.image: "assets/screen.png"` or `card.figma` → scene.
-
-Same recipe for non-Stitch sources: hand-drawn diagram (Excalidraw), web
-image (`card.image` takes https URLs directly), or authored HTML
-(`slides.html` → `tools/frames.js`).
-
-## Iteration loop
-
-```bash
-node record-demo.js my-scenes.js --check     # schema OK?
-node record-demo.js my-scenes.js --dry       # capture works? check timestamps.json
-node record-demo.js my-scenes.js             # ship it → out/demo.mp4
-```
-
-If a scene errors, capture logs `!` and keeps going — check `timestamps.json`
-for entries with `error` and fix the selector or timing.
-
-## Runtime deps (already installed on this machine)
-
-`playwright` (chromium), `ffmpeg`/`ffprobe`, `edge-tts`. All local, no API keys.
+- **Skills (5 suites, 18 skills in `~/.agents/skills/`)**:
+  - `motion-design` (`LottieFiles/motion-design-skill` — Disney 12 principles, timing & easing)
+  - `remotion-*` (`remotion-dev/skills` — 13 official Remotion skills)
+  - `hairline-create` & `hairline-adopt` (`lucasmarkes/hairline` + `@lucasmarkes/hairline`)
+  - `anatomy` (`wheresryan22/anatomy` + `anatomy-figures`)
+  - `anatomy-reveal` (`annnguyentt/anatomy-reveal-skill`)
+- **3D, Physics & VFX**:
+  - **Blender 4.2.8 LTS** (`/home/yap/.local/bin/blender` + `scripts/blender-render.py`)
+  - **Three.js + `@remotion/three` + `@react-three/fiber` + `@react-three/drei`** (`src/components/ThreeAnatomyStage.tsx`, `visual_type: "three_3d_stage"`)
+  - **`@react-three/rapier`** (3D rigid-body physics)
+  - **`@react-three/postprocessing` + `postprocessing`** (Bloom, DOF, vignette)
+  - **`three.quarks`** (3D particle trails & emitters)
+  - **`tweakpane`** (live parameter tuning)
+- **Motion & Vector Engines**:
+  - **Motion (`motion`)** & **GSAP (`gsap`)** (spring physics & frame-accurate timeline choreography)
+  - **Remotion (`remotion@4.0.541`, `@remotion/transitions`, `@remotion/lottie`, `@remotion/three`)**
+  - **Manim Community v0.22.1** (`/home/yap/.local/bin/manim` + `scripts/manim-render.py`)
+  - **Lottie (`lottie-web` + `@remotion/lottie`)**
+- **Audio, Beat-Sync, Subtitles & Export**:
+  - **Openverse API** (`scripts/openverse-audio.py` — keyless CC0/CC-BY SFX & music search/download)
+  - **`librosa`** (`scripts/beat-sync.py` — BPM & beat/onset timestamp extraction)
+  - **`WhisperX`** (`/home/yap/.local/bin/whisperx` + `scripts/whisperx-align.py` — multilingual EN/ZH/JA word-level alignment)
+  - **FFmpeg** (`/usr/bin/ffmpeg` — H.264/AAC 1080p30 export & sidechain audio ducking)

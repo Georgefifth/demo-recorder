@@ -1,0 +1,4 @@
+1
+00:00:00,050 --> 00:00:07,920
+Chrome only scrubs headers at 20.0% recall, while Cloudflares regex misses JSON bodies' and corrupts quotes.
+

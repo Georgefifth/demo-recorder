@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Swiss Architectural Grid Reference Deck</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #ffffff;
+      --ink: #0f1419;
+      --muted: #536471;
+      --accent: #e54d2e;
+      --line: #e2e8f0;
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    body { background: var(--bg); color: var(--ink); font-family: 'Inter', sans-serif; }
+    .slide {
+      width: 1920px; height: 1080px; padding: 72px 96px 140px;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, #f1f5f9 1px, transparent 1px),
+        linear-gradient(to bottom, #f1f5f9 1px, transparent 1px);
+      background-size: 96px 96px;
+      display: grid; grid-template-rows: auto 1fr; gap: 48px;
+    }
+    .top-bar {
+      display: grid; grid-template-columns: 280px 1fr auto; align-items: start;
+      border-top: 4px solid var(--ink); padding-top: 24px;
+      animation: slideIn .5s ease-out both;
+    }
+    .idx-tag {
+      font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 700;
+      color: var(--accent); letter-spacing: 0.14em;
+    }
+    h1 {
+      font-family: 'Space Grotesk', sans-serif; font-size: 64px; font-weight: 700;
+      letter-spacing: -0.04em; line-height: 1.05;
+    }
+    .meta {
+      font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--muted);
+      text-align: right;
+    }
+    .swiss-matrix {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      border: 2px solid var(--ink); background: #fff;
+    }
+    .cell {
+      padding: 44px; border-right: 2px solid var(--ink);
+      display: flex; flex-direction: column; justify-content: space-between;
+      animation: slideIn .6s cubic-bezier(.16, 1, .3, 1) both;
+    }
+    .cell:last-child { border-right: none; background: #fffaf8; }
+    .cell-num {
+      font-family: 'Space Grotesk', sans-serif; font-size: 92px; font-weight: 700;
+      letter-spacing: -0.04em; line-height: 1; color: var(--ink);
+    }
+    .cell:last-child .cell-num { color: var(--accent); }
+    .cell-title {
+      font-size: 24px; font-weight: 600; margin: 24px 0 10px;
+    }
+    .cell-desc {
+      font-size: 19px; color: var(--muted); line-height: 1.5;
+    }
+    .cell-foot {
+      font-family: 'JetBrains Mono', monospace; font-size: 14px;
+      padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="slide" id="swiss-1">
+    <div class="top-bar">
+      <div class="idx-tag">02 // BENCHMARK PROOF</div>
+      <h1>Sub-Millisecond Verification<br>Without Cloud Roundtrips</h1>
+      <div class="meta">SPEC REV 4.2<br>LATENCY TELEMETRY</div>
+    </div>
+
+    <div class="swiss-matrix">
+      <div class="cell" style="animation-delay:.1s">
+        <div>
+          <div class="cell-num">14.2<span style="font-size:44px">ms</span></div>
+          <div class="cell-title">Median Local Solve Time</div>
+          <div class="cell-desc">Compiled WebAssembly constraint solver runs inside the browser worker thread with zero main-thread blocking.</div>
+        </div>
+        <div class="cell-foot">P99 LATENCY: 23.8ms</div>
+      </div>
+
+      <div class="cell" style="animation-delay:.2s">
+        <div>
+          <div class="cell-num">100<span style="font-size:44px">%</span></div>
+          <div class="cell-title">Deterministic Audit Trail</div>
+          <div class="cell-desc">Every recommendation emits a cryptographically reproducible trace of active filters and rejected candidates.</div>
+        </div>
+        <div class="cell-foot">ZERO HALLUCINATED SKUS</div>
+      </div>
+
+      <div class="cell" style="animation-delay:.3s">
+        <div>
+          <div class="cell-num">$0.00</div>
+          <div class="cell-title">Marginal Inference Cost</div>
+          <div class="cell-desc">By offloading ranking and constraint pruning to the client, unit economics scale linearly to millions of sessions.</div>
+        </div>
+        <div class="cell-foot">18.4x LOWER TCO</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

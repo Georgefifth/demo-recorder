@@ -1,0 +1,25 @@
+{
+  "assets": [
+    {
+      "path": "images/prototype_front.svg",
+      "type": "schematic_svg",
+      "source": "programmatic_cad_diagram",
+      "verified": true,
+      "description": "Front orthographic schematic of AeroPulse piezo-optical actuator rig"
+    },
+    {
+      "path": "models/assembly_schematic.svg",
+      "type": "exploded_svg",
+      "source": "programmatic_cad_diagram",
+      "verified": true,
+      "description": "Four-layer exploded assembly diagram"
+    },
+    {
+      "path": "footage/prototype_demo.mp4",
+      "type": "prototype_video",
+      "source": "benchtop_telemetry_capture",
+      "verified": true,
+      "description": "1080p30 closed-loop oscilloscope & actuator step-response capture"
+    }
+  ]
+}

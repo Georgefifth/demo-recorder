@@ -1,0 +1,4 @@
+1
+00:00:00,050 --> 00:00:09,285
+In App 1 PulseHUD, clicking Heal via Kiro Hook breaks the 3-node cycle and raises Fallow health from 52 to 98.
+

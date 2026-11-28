@@ -1,50 +1,431 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><style>
-  * { margin: 0; box-sizing: border-box; }
-  :root { --accent: #5eead4; --bg1: #0d1b2e; --bg2: #05080f; --ink: #e8eef6; --mut: #94a3b8; }
-  body { width: 100vw; height: 100vh; display: grid; place-items: center;
-         font-family: "DejaVu Sans", system-ui, sans-serif; color: var(--ink);
-         background:
-           radial-gradient(900px 500px at 15% -10%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 60%),
-           repeating-linear-gradient(0deg, rgba(255,255,255,.02) 0 1px, transparent 1px 56px),
-           repeating-linear-gradient(90deg, rgba(255,255,255,.02) 0 1px, transparent 1px 56px),
-           radial-gradient(1200px 700px at 50% 42%, var(--bg1), var(--bg2)); }
-  body.light { --ink: #17202e; --mut: #5a6b80; }
+<html><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --accent: #5eead4;
+    --bg1: #0d1b2e;
+    --bg2: #05080f;
+    --ink: #f1f5f9;
+    --mut: #94a3b8;
+    --surface: rgba(255, 255, 255, 0.04);
+    --border: rgba(255, 255, 255, 0.12);
+    --font-display: 'Plus Jakarta Sans', 'Ubuntu Sans', system-ui, sans-serif;
+    --font-body: 'Plus Jakarta Sans', 'Ubuntu Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Ubuntu Mono', monospace;
+    --radius: 16px;
+    --badge-radius: 999px;
+    --shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  }
+  body.light {
+    --ink: #141b26;
+    --mut: #526277;
+    --surface: rgba(0, 0, 0, 0.035);
+    --border: rgba(0, 0, 0, 0.12);
+    --shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+  }
+
+  /* ── Animations ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px) scale(0.985); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes popIn {
+    0%   { opacity: 0; transform: scale(0.92); }
+    70%  { opacity: 1; transform: scale(1.015); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  @keyframes kenBurns {
+    0%   { transform: scale(1.0) translate3d(0, 0, 0); }
+    100% { transform: scale(1.045) translate3d(-0.8%, -0.5%, 0); }
+  }
+  @keyframes bgPulse {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+  body {
+    width: 100vw; height: 100vh; overflow: hidden;
+    font-family: var(--font-body); color: var(--ink);
+    display: flex; align-items: center; justify-content: center;
+    padding: 80px 110px 140px; /* extra bottom padding for caption safe zone */
+    position: relative;
+    background:
+      radial-gradient(950px 550px at 15% -8%, color-mix(in srgb, var(--accent) 15%, transparent), transparent 62%),
+      radial-gradient(800px 500px at 88% 108%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 65%),
+      repeating-linear-gradient(0deg, rgba(255,255,255,.022) 0 1px, transparent 1px 64px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.022) 0 1px, transparent 1px 64px),
+      radial-gradient(1400px 800px at 50% 42%, var(--bg1), var(--bg2));
+  }
   body.light {
     background:
-      radial-gradient(900px 500px at 15% -10%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 60%),
-      repeating-linear-gradient(0deg, rgba(0,0,0,.03) 0 1px, transparent 1px 56px),
-      repeating-linear-gradient(90deg, rgba(0,0,0,.03) 0 1px, transparent 1px 56px),
-      radial-gradient(1200px 700px at 50% 42%, var(--bg1), var(--bg2)); }
-  .card { text-align: center; }
-  .kicker { display: inline-block; color: var(--accent); letter-spacing: .35em; font-size: 21px;
-            text-transform: uppercase; border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
-            border-radius: 999px; padding: 10px 26px; }
-  h1 { font-size: 92px; margin: 34px 0 14px; font-weight: 800; letter-spacing: -2px;
-       background: linear-gradient(115deg, var(--ink) 30%, var(--accent) 130%);
-       -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .sub { color: var(--mut); font-size: 30px; max-width: 1100px; margin: 0 auto; line-height: 1.4; }
-  .foot { margin-top: 46px; color: var(--mut); opacity: .6; font-size: 19px; letter-spacing: .14em; }
-</style></head><body><div class="card">
-  <div class="kicker" id="kicker"></div>
-  <h1 id="title"></h1>
-  <div class="sub" id="sub"></div>
-  <div class="foot" id="foot"></div>
-</div><script>
-  // params via URL query (?kicker=..) or injected global (iframe srcdoc overlay)
+      radial-gradient(950px 550px at 15% -8%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 62%),
+      repeating-linear-gradient(0deg, rgba(0,0,0,.03) 0 1px, transparent 1px 64px),
+      repeating-linear-gradient(90deg, rgba(0,0,0,.03) 0 1px, transparent 1px 64px),
+      radial-gradient(1400px 800px at 50% 42%, var(--bg1), var(--bg2));
+  }
+
+  /* ── Archetype-specific styling overrides ── */
+  body.preset-swiss {
+    background: var(--bg1);
+    background-image:
+      linear-gradient(to right, rgba(0,0,0,0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0,0,0,0.06) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+  body.preset-swiss .kicker {
+    border: none; border-left: 4px solid var(--accent);
+    border-radius: 0; padding: 4px 16px; background: transparent;
+    font-weight: 700; letter-spacing: 0.2em;
+  }
+  body.preset-swiss h1 { background: none; color: var(--ink); letter-spacing: -0.04em; }
+
+  body.preset-editorial {
+    background: linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 100%);
+  }
+  body.preset-editorial h1 {
+    background: none; color: var(--ink);
+    font-weight: 700; letter-spacing: -0.02em;
+  }
+  body.preset-editorial .kicker {
+    border: none; border-bottom: 2px solid var(--accent);
+    border-radius: 0; padding: 6px 4px; letter-spacing: 0.25em;
+  }
+
+  body.preset-neo-brutal {
+    background: var(--bg1);
+    background-image: radial-gradient(rgba(0,0,0,0.18) 1.5px, transparent 1.5px);
+    background-size: 28px 28px;
+  }
+  body.preset-neo-brutal .kicker {
+    background: var(--accent); color: #fff; border: 3px solid #111;
+    box-shadow: 4px 4px 0 #111; font-weight: 700; border-radius: 0;
+  }
+  body.preset-neo-brutal h1 { background: none; color: #111; }
+  body.preset-neo-brutal .panel {
+    border: 3px solid #111 !important;
+    box-shadow: 8px 8px 0 #111 !important;
+    background: #fff !important;
+  }
+
+  body.preset-terminal {
+    background:
+      repeating-linear-gradient(0deg, rgba(61,255,122,0.03) 0 2px, transparent 2px 4px),
+      radial-gradient(1100px 650px at 50% 45%, var(--bg1), var(--bg2));
+  }
+  body.preset-terminal h1 {
+    background: none; color: var(--accent);
+    text-shadow: 0 0 28px color-mix(in srgb, var(--accent) 40%, transparent);
+    letter-spacing: -0.03em;
+  }
+
+  /* ── Shared Typography & Elements ── */
+  .wrap { width: 100%; max-width: 1640px; animation: kenBurns 12s ease-out forwards; }
+  .kicker {
+    display: inline-block; color: var(--accent);
+    font-family: var(--font-mono);
+    letter-spacing: .28em; font-size: 18px; font-weight: 600;
+    text-transform: uppercase;
+    border: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
+    border-radius: var(--badge-radius); padding: 9px 24px;
+    animation: fadeUp .55s cubic-bezier(.16, 1, .3, 1) both;
+  }
+  h1 {
+    font-family: var(--font-display);
+    font-size: 86px; margin: 28px 0 18px; font-weight: 800;
+    letter-spacing: -0.03em; line-height: 1.08;
+    background: linear-gradient(115deg, var(--ink) 35%, var(--accent) 135%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: fadeUp .65s .08s cubic-bezier(.16, 1, .3, 1) both;
+  }
+  .sub {
+    color: var(--mut); font-size: 30px; max-width: 1120px; line-height: 1.45;
+    font-weight: 400;
+    animation: fadeUp .65s .16s cubic-bezier(.16, 1, .3, 1) both;
+  }
+  .foot {
+    margin-top: 44px; color: var(--mut); opacity: .72;
+    font-family: var(--font-mono); font-size: 18px; letter-spacing: .12em;
+    animation: fadeUp .65s .24s cubic-bezier(.16, 1, .3, 1) both;
+  }
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 36px 40px;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(12px);
+  }
+
+  /* ── Layout 1: HERO (centered classic with motion) ── */
+  .layout-hero { text-align: center; }
+  .layout-hero .sub { margin: 0 auto; }
+
+  /* ── Layout 2: SPLIT (editorial left headline + right feature cards) ── */
+  .layout-split {
+    display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 64px; align-items: center;
+  }
+  .layout-split h1 { font-size: 68px; margin: 22px 0 16px; }
+  .layout-split .sub { font-size: 25px; }
+  .split-list { display: flex; flex-direction: column; gap: 18px; }
+  .split-item {
+    display: flex; align-items: flex-start; gap: 18px;
+    padding: 24px 28px;
+    animation: fadeUp .6s cubic-bezier(.16, 1, .3, 1) both;
+  }
+  .split-num {
+    font-family: var(--font-mono); font-size: 16px; font-weight: 700;
+    color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    border-radius: 8px; padding: 6px 12px; flex-shrink: 0;
+  }
+  .split-text { font-size: 22px; line-height: 1.4; font-weight: 500; }
+
+  /* ── Layout 3: COMPARE (Before / After two columns) ── */
+  .layout-compare .header { margin-bottom: 36px; }
+  .layout-compare h1 { font-size: 60px; margin: 18px 0 8px; }
+  .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+  .compare-col {
+    display: flex; flex-direction: column; gap: 16px;
+    animation: fadeUp .65s .15s cubic-bezier(.16, 1, .3, 1) both;
+  }
+  .compare-col.bad { border-top: 4px solid #ef4444; }
+  .compare-col.good {
+    border-top: 4px solid var(--accent);
+    background: color-mix(in srgb, var(--accent) 6%, var(--surface));
+  }
+  .compare-label {
+    font-family: var(--font-mono); font-size: 17px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.14em; margin-bottom: 6px;
+  }
+  .compare-col.bad .compare-label { color: #ef4444; }
+  .compare-col.good .compare-label { color: var(--accent); }
+  .compare-row {
+    display: flex; align-items: flex-start; gap: 14px;
+    font-size: 22px; line-height: 1.4; color: var(--ink);
+  }
+  .compare-icon { font-weight: 800; font-size: 24px; line-height: 1.2; flex-shrink: 0; }
+  .compare-col.bad .compare-icon { color: #ef4444; }
+  .compare-col.good .compare-icon { color: var(--accent); }
+
+  /* ── Layout 4: METRICS (Big KPI numbers grid) ── */
+  .layout-metrics .header { margin-bottom: 40px; text-align: center; }
+  .layout-metrics h1 { font-size: 62px; margin: 18px 0 10px; }
+  .layout-metrics .sub { margin: 0 auto; font-size: 24px; }
+  .metrics-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px;
+  }
+  .metric-card {
+    text-align: center; padding: 42px 32px;
+    animation: popIn .65s cubic-bezier(.16, 1, .3, 1) both;
+  }
+  .metric-val {
+    font-family: var(--font-display); font-size: 82px; font-weight: 800;
+    color: var(--accent); line-height: 1; letter-spacing: -0.03em; margin-bottom: 14px;
+  }
+  .metric-lbl { font-size: 22px; color: var(--mut); font-weight: 500; }
+
+  /* ── Layout 5: STEPS (Architecture / Workflow pipeline) ── */
+  .layout-steps .header { margin-bottom: 40px; }
+  .layout-steps h1 { font-size: 60px; margin: 18px 0 8px; }
+  .steps-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;
+  }
+  .step-card {
+    position: relative; display: flex; flex-direction: column; gap: 14px;
+    border-top: 3px solid var(--accent);
+    animation: fadeUp .65s cubic-bezier(.16, 1, .3, 1) both;
+  }
+  .step-idx {
+    font-family: var(--font-mono); font-size: 15px; font-weight: 700;
+    color: var(--accent); letter-spacing: 0.16em; text-transform: uppercase;
+  }
+  .step-title { font-family: var(--font-display); font-size: 26px; font-weight: 700; }
+  .step-desc { font-size: 19px; color: var(--mut); line-height: 1.45; }
+
+  /* ── Layout 6: TERMINAL (Code / CLI window) ── */
+  .layout-terminal {
+    display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 56px; align-items: center;
+  }
+  .layout-terminal h1 { font-size: 62px; margin: 20px 0 14px; }
+  .term-box {
+    background: #090d16; border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 14px; overflow: hidden; box-shadow: 0 28px 70px rgba(0,0,0,0.55);
+    animation: fadeUp .65s .12s cubic-bezier(.16, 1, .3, 1) both;
+  }
+  .term-bar {
+    background: #131b2e; padding: 14px 20px; display: flex; align-items: center; gap: 9px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .dot.r { background: #ff5f56; } .dot.y { background: #ffbd2e; } .dot.g { background: #27c93f; }
+  .term-title {
+    margin-left: 10px; font-family: var(--font-mono); font-size: 14px; color: #94a3b8;
+  }
+  .term-body {
+    padding: 28px 32px; font-family: var(--font-mono); font-size: 20px;
+    line-height: 1.65; color: #e2e8f0; white-space: pre-wrap;
+  }
+  .term-prompt { color: var(--accent); font-weight: 700; }
+  .term-cursor {
+    display: inline-block; width: 10px; height: 22px; background: var(--accent);
+    vertical-align: middle; margin-left: 4px; animation: blink 1s infinite;
+  }
+</style></head><body>
+<div class="wrap" id="root"></div>
+<script>
   const P = window.__CARD_PARAMS__ || null;
-  const q = P ? { get: (k) => P[k] ?? null } : new URLSearchParams(location.search);
-  if (q.get('image')) {            // pre-rendered card (e.g. Figma export) — full-bleed
-    document.body.innerHTML = '<img src="' + q.get('image') +
-      '" style="position:fixed;inset:0;width:100%;height:100%;object-fit:contain;background:#05080f">';
+  const sp = new URLSearchParams(location.search);
+  const get = (k) => (P && P[k] !== undefined ? P[k] : sp.get(k));
+  const parseList = (v) => {
+    if (!v) return [];
+    if (Array.isArray(v)) return v;
+    try { const j = JSON.parse(v); if (Array.isArray(j)) return j; } catch {}
+    return String(v).split("|").map(s => s.trim()).filter(Boolean);
+  };
+
+  const preset = get("preset") || "";
+  if (preset) document.body.classList.add("preset-" + preset);
+  if (get("theme") === "light") document.body.classList.add("light");
+
+  const setVar = (k, v) => { if (v) document.documentElement.style.setProperty(k, v); };
+  setVar("--accent", get("accent"));
+  setVar("--bg1", get("bg1"));
+  setVar("--bg2", get("bg2"));
+  setVar("--font-display", get("fontDisplay"));
+  setVar("--font-body", get("fontBody"));
+  setVar("--font-mono", get("fontMono"));
+  setVar("--radius", get("radius"));
+  setVar("--badge-radius", get("badgeRadius"));
+
+  const root = document.getElementById("root");
+  const img = get("image");
+
+  if (img) {
+    // Full-bleed image slide with subtle Ken Burns cinematic drift
+    document.body.style.padding = "0";
+    root.style.maxWidth = "none";
+    root.style.width = "100vw";
+    root.style.height = "100vh";
+    root.innerHTML = `<img src="${img}" style="width:100%;height:100%;object-fit:contain;background:var(--bg2)">`;
   } else {
-    if (q.get('accent')) document.documentElement.style.setProperty('--accent', q.get('accent'));
-    if (q.get('bg1')) document.documentElement.style.setProperty('--bg1', q.get('bg1'));
-    if (q.get('bg2')) document.documentElement.style.setProperty('--bg2', q.get('bg2'));
-    if (q.get('theme') === 'light') document.body.classList.add('light');
-    document.getElementById('kicker').textContent = q.get('kicker') || 'demo';
-    document.getElementById('title').textContent = q.get('title') || '';
-    document.getElementById('sub').textContent = q.get('sub') || '';
-    document.getElementById('foot').textContent = q.get('foot') || '';
+    const layout = get("layout") || "hero";
+    const kicker = get("kicker") || "demo";
+    const title = get("title") || "";
+    const sub = get("sub") || "";
+    const foot = get("foot") || "";
+    const items = parseList(get("items"));
+    const left = parseList(get("left"));
+    const right = parseList(get("right"));
+    const code = get("code") || "";
+
+    const esc = (s) => String(s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+    if (layout === "split") {
+      root.className = "wrap layout-split";
+      const listHtml = items.map((it, i) => {
+        const [head, desc] = String(it).includes("::") ? String(it).split("::") : [null, it];
+        return `<div class="panel split-item" style="animation-delay:${(0.18 + i * 0.1).toFixed(2)}s">
+          <span class="split-num">0${i + 1}</span>
+          <div class="split-text">${head ? `<strong>${esc(head)}</strong> — ` : ""}${esc(desc)}</div>
+        </div>`;
+      }).join("");
+      root.innerHTML = `
+        <div>
+          <div class="kicker">${esc(kicker)}</div>
+          <h1>${esc(title)}</h1>
+          ${sub ? `<div class="sub">${esc(sub)}</div>` : ""}
+          ${foot ? `<div class="foot">${esc(foot)}</div>` : ""}
+        </div>
+        <div class="split-list">${listHtml}</div>`;
+    } else if (layout === "compare") {
+      root.className = "wrap layout-compare";
+      const leftTitle = get("leftTitle") || "BEFORE · STATUS QUO";
+      const rightTitle = get("rightTitle") || "AFTER · OUR APPROACH";
+      root.innerHTML = `
+        <div class="header">
+          <div class="kicker">${esc(kicker)}</div>
+          <h1>${esc(title)}</h1>
+          ${sub ? `<div class="sub">${esc(sub)}</div>` : ""}
+        </div>
+        <div class="compare-grid">
+          <div class="panel compare-col bad">
+            <div class="compare-label">${esc(leftTitle)}</div>
+            ${left.map(x => `<div class="compare-row"><span class="compare-icon">&times;</span><span>${esc(x)}</span></div>`).join("")}
+          </div>
+          <div class="panel compare-col good" style="animation-delay:.26s">
+            <div class="compare-label">${esc(rightTitle)}</div>
+            ${right.map(x => `<div class="compare-row"><span class="compare-icon">&check;</span><span>${esc(x)}</span></div>`).join("")}
+          </div>
+        </div>`;
+    } else if (layout === "metrics") {
+      root.className = "wrap layout-metrics";
+      const cards = items.map((it, i) => {
+        const [val, lbl] = String(it).includes("::") ? String(it).split("::") : [it, ""];
+        return `<div class="panel metric-card" style="animation-delay:${(0.16 + i * 0.1).toFixed(2)}s">
+          <div class="metric-val">${esc(val)}</div>
+          <div class="metric-lbl">${esc(lbl)}</div>
+        </div>`;
+      }).join("");
+      root.innerHTML = `
+        <div class="header">
+          <div class="kicker">${esc(kicker)}</div>
+          <h1>${esc(title)}</h1>
+          ${sub ? `<div class="sub">${esc(sub)}</div>` : ""}
+        </div>
+        <div class="metrics-grid">${cards}</div>
+        ${foot ? `<div class="foot" style="text-align:center">${esc(foot)}</div>` : ""}`;
+    } else if (layout === "steps") {
+      root.className = "wrap layout-steps";
+      const cards = items.map((it, i) => {
+        const [st, sd] = String(it).includes("::") ? String(it).split("::") : [`Step ${i + 1}`, it];
+        return `<div class="panel step-card" style="animation-delay:${(0.15 + i * 0.1).toFixed(2)}s">
+          <div class="step-idx">STAGE 0${i + 1}</div>
+          <div class="step-title">${esc(st)}</div>
+          <div class="step-desc">${esc(sd)}</div>
+        </div>`;
+      }).join("");
+      root.innerHTML = `
+        <div class="header">
+          <div class="kicker">${esc(kicker)}</div>
+          <h1>${esc(title)}</h1>
+          ${sub ? `<div class="sub">${esc(sub)}</div>` : ""}
+        </div>
+        <div class="steps-grid">${cards}</div>`;
+    } else if (layout === "terminal") {
+      root.className = "wrap layout-terminal";
+      const lines = (code || items.join("\n")).split("\n").map(l => {
+        if (l.trim().startsWith("$")) return `<span class="term-prompt">$</span>${esc(l.trim().slice(1))}`;
+        return esc(l);
+      }).join("\n");
+      root.innerHTML = `
+        <div>
+          <div class="kicker">${esc(kicker)}</div>
+          <h1>${esc(title)}</h1>
+          ${sub ? `<div class="sub">${esc(sub)}</div>` : ""}
+          ${foot ? `<div class="foot">${esc(foot)}</div>` : ""}
+        </div>
+        <div class="term-box">
+          <div class="term-bar">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <span class="term-title">${esc(get("termTitle") || "bash — 80×24")}</span>
+          </div>
+          <div class="term-body">${lines}<span class="term-cursor"></span></div>
+        </div>`;
+    } else {
+      root.className = "wrap layout-hero";
+      root.innerHTML = `
+        <div class="kicker">${esc(kicker)}</div>
+        <h1>${esc(title)}</h1>
+        ${sub ? `<div class="sub">${esc(sub)}</div>` : ""}
+        ${foot ? `<div class="foot">${esc(foot)}</div>` : ""}`;
+    }
   }
 </script></body></html>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" width="800" height="540">
+  <rect width="800" height="540" rx="16" fill="#070E1A" stroke="#1E293B" stroke-width="2"/>
+  <line x1="400" y1="40" x2="400" y2="500" stroke="#38BDF8" stroke-width="2" stroke-dasharray="6 6"/>
+  <g transform="translate(400, 115)">
+    <polygon points="0,-40 190,-8 0,24 -190,-8" fill="#11223A" stroke="#38BDF8" stroke-width="2.5"/>
+    <text x="0" y="-4" text-anchor="middle" fill="#F8FAFC" font-family="monospace" font-size="13" font-weight="bold">L1: OPTICAL SENSOR SHROUD</text>
+  </g>
+  <g transform="translate(400, 220)">
+    <polygon points="0,-40 190,-8 0,24 -190,-8" fill="#173052" stroke="#5EEAD4" stroke-width="3"/>
+    <text x="0" y="-4" text-anchor="middle" fill="#5EEAD4" font-family="monospace" font-size="13" font-weight="bold">L2: FPGA + CORTEX-M7 DSP CORE</text>
+  </g>
+  <g transform="translate(400, 325)">
+    <polygon points="0,-40 190,-8 0,24 -190,-8" fill="#11223A" stroke="#38BDF8" stroke-width="2.5"/>
+    <text x="0" y="-4" text-anchor="middle" fill="#F8FAFC" font-family="monospace" font-size="13" font-weight="bold">L3: 420Hz PIEZO FLEXURE STAGE</text>
+  </g>
+  <g transform="translate(400, 430)">
+    <polygon points="0,-40 190,-8 0,24 -190,-8" fill="#0D192B" stroke="#64748B" stroke-width="2"/>
+    <text x="0" y="-4" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="13" font-weight="bold">L4: THERMAL ISOLATION MANIFOLD</text>
+  </g>
+</svg>

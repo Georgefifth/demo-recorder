@@ -1,0 +1,4 @@
+1
+00:00:00,050 --> 00:00:08,456
+In Step Runner, binding a parameter updates every command live, enforces safety interlocks, and scrubs leaked passwords.
+

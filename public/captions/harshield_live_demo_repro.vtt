@@ -1,0 +1,4 @@
+1
+00:00:00,050 --> 00:00:09,872
+On the Cloudflare torture trace, HARshield catches all 18 secrets, exports Playwright specs, and repairs truncated streams.
+
