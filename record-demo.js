@@ -76,7 +76,7 @@ async function main() {
   fs.writeFileSync(path.join(outDir, "scenes.used.json"), JSON.stringify(spec, null, 2));
 
   if (args.dry) { console.log("dry run — captured to " + outDir + "/raw"); return; }
-  await post(spec, manifest, { outDir, width: w, height: h, voice: args.voice, outFile, log });
+  await post(spec, manifest, { outDir, width: w, height: h, voice: args.voice, zoom: args.zoom, outFile, log });
 }
 
 main().catch((e) => { console.error(e); process.exit(1); });

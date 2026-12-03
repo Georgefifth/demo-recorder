@@ -74,9 +74,11 @@ check((ass.match(/Dialogue/g) || []).length >= 3, "long caption chunked into mul
 
 // ── fill on range input fires input event? ──
 console.log("playwright semantics:");
-const { chromium } = require("playwright");
+const { loadPlaywright, resolveChromiumExecutable } = require("../lib/capture");
+const { chromium } = loadPlaywright();
 (async () => {
-  const b = await chromium.launch();
+  const executablePath = resolveChromiumExecutable(null);
+  const b = await chromium.launch(executablePath ? { executablePath } : {});
   const p = await b.newPage();
   await p.setContent(`<input type="range" id="r" oninput="this.dataset.fired=1">`);
   await p.fill("#r", "50");
