@@ -1,52 +1,67 @@
 ---
 name: demo-recorder
-description: Plan, record, edit, and verify real browser product demos and hackathon videos with the local demo-recorder CLI. Use for screen walkthroughs, narrated demos with captions, animated system architecture diagrams, and revisions for pacing or cursor accuracy.
+description: Plan, capture, narrate, edit, and verify ICE-Hacks-grade product demos and hackathon videos with the demo-recorder v2 Director Kit. Use for narrated browser or mobile walkthroughs, domain-native visual hooks, synced code/benchmark proof slides, ducked audio mixing, and automated L1+L2 QC.
 ---
 
-# Demo Recorder
+# Demo Recorder v2 — Director Kit
 
-## 1. Direct the three-act story around real product evidence
+This single unified skill consolidates the Remotion motion grammar, sound-design punctuation, FFmpeg ducking/speed-ramping, and capped self-review gates needed to produce studio-grade hackathon demos without manual editing.
 
-Read the app's source, CSS tokens, and running build before writing a shot list. Act as director first — never force a rigid template or fabricate features/backends not present in code.
+## 1. Default Story Shape: Product-First Championship Flow
 
-Default **3-act order** for product & hackathon videos:
+Lead with real proof fast. Never open with a generic logo card, a static stock photo with dimmed text, or a long architecture wall before the judge sees the working product.
 
-1. **Act 1 — Real photo opening (6–12s)**: Start in a concrete human situation that explains the problem immediately. Fetch a real, licensed landscape photo online using `/home/yap/tools/demo-recorder/kit/fetch-photo.py` (records `attribution.json`; never use AI-generated images). Fall back to kinetic typography only when offline or no fitting real photo exists.
-2. **Act 2 — Middle tech stack & truthful architecture (10–16s, BEFORE live walkthrough)**: Show how the product works from real source code using `<FlowDiagram>` with explicit build tooling, runtime boundary (e.g. browser vs worker/server), and storage/data flow revealed in narration order via labeled directed arrows. Client-only apps show browser UI, local logic, and `localStorage` / Blob output with zero invented backend.
-3. **Act 3 — Hybrid-studio live walkthrough & payoff (>=50% runtime)**: Show the wide interface in a 2-column studio frame (`<CameraStage>` + `<StepRail>`), push smoothly into `1.1x–1.35x` close-ups (`zoomKeyframes`) on decisive clicks and compact results (or expand temporarily to full width `expandWindows` for dense desktop workspaces), prove real undo/reopen/reload persistence, and end cleanly on the verified outcome + live URL.
+1. **Act 1 — Domain-Native Visual Hook (12–22s)**: Put the concrete user pain on screen in domain language (card flip + stamp, scale dot-matrix, alert wall quiz, or telemetry waveform). *(`PhotoOpening` is optional only when authentic photography materially beats a data visual; legacy `preset: "editorial-classic"` moves architecture before live UI only if explicitly requested.)*
+2. **Act 2 — Live Product FIRST (`<= 45s` entry mark, `>= 50%` total runtime)**: Show the working desktop app edge-to-edge in `<FullBleedStage>` (zero permanent browser bezel, zero 35% static `StepRail` sidebar!). Guide eyes with gentle camera zoom keyframes, light corner annotations (`CornerPill`), and `fastForward` (`4x–8x`) ramps over slow waits. Use `<MobileSplitStage>` (phone frame + live streaming log) **only** for portrait mobile UIs. Reserve `<SpotlightCallout variant="subtle">` strictly for tiny dense controls — never slap heavy dim red boxes over every shot.
+3. **Act 3 — How It Works & Real Code (`15–28s`)**: Reveal how it is actually built using `<CodePipelineSync>` (pipeline step synced to real highlighted repo source lines) or `<LiveDataFlow>` (pipeline steps paired with live transforming payload data), backed strictly by actual source code.
+4. **Act 4 — Quantified Engineering Proof (`12–22s`)**: Present verified baseline comparisons / test fixture metrics with `<BenchmarkBars>` (plus honest scope boundaries when known). Zero invented numbers.
+5. **Act 5 — Callback & Shipped Closing (`8–12s`)**: Close with `<CallbackClosing>` echoing the opening metric delta and displaying **Live URL + GitHub Repo** clearly side by side.
 
-**Voiceover rules (BBC *Writing News* style):** write complete natural spoken sentences as if explaining to one person (object, action, visible result, and why it matters). No disconnected ad slogans; preserve user-approved narration verbatim unless told to revise.
+**Narration rules (BBC plain-speech, 135–175 WPM):** One crisp idea per sentence, present tense, active voice, object + action + visible proof. Zero superlatives or generic slogans.
 
-## 2. Extract brand palette & build with the Director Kit
+## 2. Anti-Template Theme & Primitive Routing
 
-Never default to dark-purple/cyan AI cliché styling. Extract the target app's real colors and fonts from its `design/tokens.css` or stylesheets into `<ThemeRoot theme={...}>`.
+Every video must inherit its app's real visual DNA. During `record-demo.js --dry`, `lib/capture.js` automatically extracts CSS colors and fonts into `capture/detected-theme.json`. Pass it through `resolveTheme(detected, preset)` into `<ThemeRoot theme={...}>`.
 
-Toolkit docs and API signatures live in `/home/yap/tools/demo-recorder/kit/README.md`. Installed local assets:
-- Recorder CLI: `/home/yap/tools/demo-recorder/record-demo.js`
-- Director Kit scripts & Remotion primitives: `/home/yap/tools/demo-recorder/kit/`
-- Shared Remotion `node_modules` (symlink into your Remotion directory): `/home/yap/Test/photo-tells-remotion/node_modules`
+Select the Hook + Proof pair that fits the domain (do NOT reuse the same opening across projects):
+- **Compliance / Verification / Consumer Risk** → `CardFlipStamp` + `LiveDataFlow`
+- **DevTools / Observability / Infra / Incident Triage** → `AlertWallQuiz` + `CodePipelineSync`
+- **Workflow / Automation / Step Reduction** → `DotMatrixScale` (`N → 1` callback) + `BenchmarkBars`
+- **Health / Bio / Finance / Time-Series** → `WaveformStat` + `BenchmarkBars`
 
-## 3. Capture real browser actions (`--dry` only for final films)
+## 3. Capture Real Browser Actions (`record-demo.js --dry`)
 
-Write a CommonJS array of scenes (`session` shared across shots that keep state, stable selectors/testids, `waitFor` before/after actions, `{ type: "measure", id, sel, padPx }` to record exact DOM bounding boxes for spotlights, real Blob/reload verification). Run:
+- Author CommonJS `scenes.cjs` using shared `session` strings for continuous flows, `waitFor` stability guards, `{ type: "fastForward", speed: 5, label: "...", actions: [...] }` around slow fetches/processing, and `{ type: "measure", id, sel, padPx }` whenever a precise spotlight rect is needed.
+- Always run:
+  ```bash
+  recorder=/home/yap/tools/demo-recorder
+  node "$recorder/record-demo.js" "$scenes" --check
+  node "$recorder/record-demo.js" "$scenes" --dry --out "$capture_dir"
+  ```
+- Inspect `capture/timestamps.json`: confirm every scene maps to an existing `.webm` with no `error`. Never submit `record-demo.js --out=demo.mp4` direct export as a final hackathon deliverable.
 
-```bash
-recorder=/home/yap/tools/demo-recorder
-node "$recorder/record-demo.js" "$scenes" --check
-node "$recorder/record-demo.js" "$scenes" --dry --out="$capture_dir"
-```
+## 4. Motion Choreography, Audio Routing & Circuit Breakers
 
-Verify `timestamps.json`: every expected shot must map to an existing `.webm` with no `error` field (even when the CLI exits `0`). Never submit `record-demo.js --out=demo.mp4` direct export as a final hackathon deliverable — use `kit/tts-prep.py`, `kit/retime-clips.mjs`, and Remotion for editorial control.
+- **Motion & Transitions:** Wrap every scene in `<SceneTransition durationInFrames={...}>` (smooth fade + micro-slide). Never use linear easing for UI spatial motion; use spring or `easeOut`. Pair visual beats with built-in SFX (`audio/sfx-whoosh.wav`, `audio/sfx-stamp.wav`, `audio/sfx-click.wav`, `audio/sfx-chime.wav`, `audio/sfx-alert.wav`).
+- **Multi-Provider TTS & Zero Double-Billing (`kit/tts-prep.py`):**
+  - Default routing chain: `vultr -> alibaba -> edge-tts` (`--rate +6%`). Uses SHA-256 disk caching so visual re-renders never re-charge paid TTS.
+  - **Credit Circuit Breaker:** On `401/402/403/429` or quota/credit errors, `tts-prep.py` stops retrying that provider immediately, logs to `provider-errors.json`, and either switches to the next provider (`--on-exhausted fallback`, default) or exits with code **`42`** (`--on-exhausted pause`) so the user can swap keys and resume from cache.
+- **Ducked BGM Mixing (`kit/retime-clips.mjs` + `kit/audio-mix.mjs`):**
+  - Default `--head-pad 0.18 --tail-pad 0.55 --act-gap 0.70 --overlap-frames 8 --bgm editorial` (`tech`, `clinical`, `editorial`, or custom MP3) gives every beat an unhurried breath (never eaten by visual cross-dissolves), sidechain-ducks BGM under narration, and targets `-16 LUFS`.
+- **Captions:** Export standard `.srt` via `retime-clips.mjs` and default `<CaptionBar mode="slim-bottom" />` (or `mode="off"` if typography fills the frame + YouTube `.srt`). Never let captions obscure primary UI controls or cards.
 
-**Cursor, zoom & measured spotlight rule:**
-- The DOM cursor and click ripple use viewport coordinates; `<CameraStage>` keeps a locked `16:9` viewport (`object-fit: fill`) so measured viewport percentages map 1:1 to `<SpotlightCallout>`.
-- **Never hand-guess `xPct/yPct/wPct/hPct`** — always emit `{ type: "measure", id, sel, padPx }` in `scenes.cjs` and render `<SpotlightCallout rect={B[id].spotlights?.name} ... />`.
-- **Never hold a `<SpotlightCallout>` across a click, scroll, or navigation** — end `toFrame` strictly before the DOM mutates.
+## 5. Capped L1 + L2 Quality Control (Token-Safe Self-Review)
 
-## 4. Audio pacing, captions, and mandatory verification
+Prevent runaway self-review token loops: **maximum 2 repair rounds total**.
 
-- Run `python3 /home/yap/tools/demo-recorder/kit/tts-prep.py` so Edge TTS keeps one consistent voice, emits `.srt`, trims trailing Edge TTS silence, and generates `click.wav`.
-- Run `node /home/yap/tools/demo-recorder/kit/retime-clips.mjs` (`setpts` retiming at 30fps, `~0.5–0.9s` between beats, zero long freeze-pad tails) to output `timeline.json`, `captions.en.srt`, and `voice-only.m4a`.
-- Place captions exclusively via `<CaptionBar>` inside the bottom safe zone; confirm no cue overlaps controls, clips text, or flashes briefly.
-- Sync `click.wav` + visual pulse/spotlight to mapped `clickFrames`.
-- Verify every final MP4 before delivery with `node /home/yap/tools/demo-recorder/kit/verify-demo.mjs --video <out.mp4> --out-dir verify --voice-only <voice-only.m4a> --timeline timeline.json`: confirm clean `ffprobe`/decode, zero unintended voice silence `> 1.2s`, and **visually inspect** extracted frames (opening photo + credit, complete architecture diagram, click before/after zoom, result + persistence, ending) before signing off.
+1. **L1 Automated Script Gate (0 LLM tokens):** Run:
+   ```bash
+   node /home/yap/tools/demo-recorder/kit/verify-demo.mjs \
+     --video out.mp4 --out-dir verify --voice-only public/audio/voice-only.m4a \
+     --timeline timeline.json --srt captions.en.srt --attempt 1 --max-attempts 2
+   ```
+   Verifies stream resolution (`>=1280px`), clean decode, integrated loudness (`-16 +-2.5 LUFS`), max voice silence (`<=3.0s`), product-first live entry (`<=45s`), live ratio (`>=45%`), WPM (`125-185`), spotlight bounds, and generates `verify/contact-24.jpg` (4x6 timestamped sheet).
+2. **L2 Visual Inspection (strict image budget):** Read **ONLY 1 image** (`verify/contact-24.jpg`) plus **at most 2** full-res `verify/frames/f*.png` zoom frames if needed. Never dump 20+ individual PNGs into context.
+3. **Stop-Loop Cap:** On failure, repair once and re-run `--attempt 2`. If `--attempt 2` still fails (`exhaustedRetries: true`), **STOP** immediately and hand `verify/review-warnings.md`, `verify/demo-errors.json`, and the best rendered `.mp4` to the human.
+
+Full component signatures and CLI flags live in `/home/yap/tools/demo-recorder/kit/README.md` and `/home/yap/tools/demo-recorder/README.md`.
